@@ -3,245 +3,145 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Carl Brander - Portfolio </title>
-  <!-- trigger redeploy -->
+  <title>Carl Brander - Portfolio</title>
+  <meta name="description" content="Applied scientist working on robot learning for manipulation at the Microsoft Spatial AI Lab in Zurich. Projects, resume and publications.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://carlbrander.ch/">
+  <meta property="og:title" content="Carl Brander - Applied Scientist, Robot Learning">
+  <meta property="og:description" content="Applied scientist working on robot learning for manipulation at the Microsoft Spatial AI Lab in Zurich. Projects, resume and publications.">
+  <meta property="og:image" content="https://carlbrander.ch/assets/images/portrait_carl_light.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@Carl_Brander">
 
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=1.2">
+  <!-- href is set per theme in script.js -->
+  <link rel="icon" type="image/png" sizes="16x16" data-favicon="favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" data-favicon="favicon-32x32.png">
+  <link rel="apple-touch-icon" data-favicon="apple-touch-icon.png">
 
-  <!--
-    - google font link
-  -->
+  <link rel="stylesheet" href="./assets/css/style.css?v=10">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <!--
-    - theme initialization script
-  -->
+  <!-- Set the theme before the first paint: saved choice, otherwise the system setting -->
   <script>
-    (function() {
-      const html = document.documentElement;
-      const savedTheme = localStorage.getItem("theme");
-      if (savedTheme === "light" || savedTheme === "dark") {
-        html.classList.toggle("light-theme", savedTheme === "light");
-        html.classList.toggle("dark-theme", savedTheme === "dark");
-      } else {
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          html.classList.add("dark-theme");
-          html.classList.remove("light-theme");
-        } else {
-          html.classList.add("light-theme");
-          html.classList.remove("dark-theme");
-        }
-      }
-      
-      // Update portrait image immediately after theme is set
-      function updatePortraitImage() {
-        const img = document.getElementById('portrait-img');
-        if (img) {
-          const html = document.documentElement;
-          if (html.classList.contains('light-theme')) {
-            img.src = img.getAttribute('data-light');
-          } else {
-            img.src = img.getAttribute('data-dark');
-          }
-        }
-      }
-      
-      // Wait for DOM to be ready, then update portrait
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', updatePortraitImage);
-      } else {
-        updatePortraitImage();
-      }
-    })();
+    document.documentElement.classList.add(
+      (localStorage.getItem("theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) + "-theme"
+    );
   </script>
 
-  <!-- GoatCounter analytics -->
-  <script data-goatcounter="https://carlbrander.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
+  <script data-goatcounter="https://carlbrander.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 
 <body>
 
-  <!--
-    - #MAIN
-  -->
-
   <main>
 
-    <!--
-      - #SIDEBAR
-    -->
-
-    <aside class="sidebar" data-sidebar>
-
+    <!-- Sidebar -->
+    <aside class="sidebar">
       <div class="sidebar-info">
-
         <figure class="avatar-box">
-          <img alt="Carl Brander" width="250" id="portrait-img" data-light="./assets/images/portrait_carl_light.jpg" data-dark="./assets/images/portrait_carl_dark.jpg">
-          <script>
-            (function() {
-              var img = document.getElementById('portrait-img');
-              img.src = document.documentElement.classList.contains('light-theme')
-                ? img.getAttribute('data-light')
-                : img.getAttribute('data-dark');
-            })();
-          </script>
+          <img alt="Carl Brander">
         </figure>
-
         <div class="info-content">
           <h1 class="name" title="Carl Brander">
             <span class="name-first">Carl</span>
             <span class="name-last">Brander</span>
           </h1>
-
           <p class="title">Applied Scientist - Robot Learning</p>
         </div>
-
-        <!-- Mobile theme toggle - positioned in sidebar-info -->
         <div class="theme-toggle-container mobile-only">
-          <button class="theme-toggle-switch" id="theme-toggle-mobile">
+          <button class="theme-toggle-switch">
             <div class="toggle-slider">
               <ion-icon name="moon-outline" class="moon-icon"></ion-icon>
               <ion-icon name="sunny-outline" class="sun-icon"></ion-icon>
             </div>
           </button>
         </div>
-
-        <button class="info_more-btn" data-sidebar-btn>
+        <button class="info_more-btn">
           <span>Show Contacts</span>
-
           <ion-icon name="chevron-down"></ion-icon>
         </button>
-
       </div>
-
       <div class="sidebar-info_more">
-
         <div class="separator"></div>
-
         <ul class="contacts-list">
-
           <li class="contact-item">
-            <button class="form-btn contact-btn" style="width: 100%; margin: 0; padding: 12px 20px; background: linear-gradient(to bottom right, hsl(45, 100%, 71%), hsl(35, 100%, 68%)); border: none; border-radius: 14px; color: hsl(0, 0%, 100%); font-size: var(--fs-6); font-weight: var(--fw-500); letter-spacing: 0.5px; cursor: pointer; transition: var(--transition-1);" onclick="document.getElementById('nav-link-contact').click();">
-              <ion-icon name="paper-plane" style="margin-right: 8px;"></ion-icon>
+            <button class="form-btn contact-btn" onclick="location.hash = 'contact'">
+              <ion-icon name="paper-plane"></ion-icon>
               <span>Contact</span>
             </button>
           </li>
-
         </ul>
-
         <div class="separator"></div>
-
         <ul class="social-list">
-
           <li class="social-item">
             <a href="https://linkedin.com/in/carl-brander/" class="social-link" target="_blank">
               <ion-icon name="logo-linkedin"></ion-icon>
             </a>
           </li>
-
           <li class="social-item">
             <a href="https://github.com/carlbrander" class="social-link" target="_blank">
               <ion-icon name="logo-github"></ion-icon>
             </a>
           </li>
-
+          <li class="social-item">
+            <a href="https://x.com/Carl_Brander" class="social-link" target="_blank" aria-label="X">
+              <svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M9.333 6.929L14.546 1H13.31L8.783 6.147 5.169 1H1l5.466 7.783L1 15h1.235l4.779-5.436L10.83 15H15L9.333 6.929zM7.641 8.852l-.554-.776L2.68 1.911h1.898l3.557 4.977.552.776 4.623 6.47h-1.897L7.641 8.851z"/></svg>
+            </a>
+          </li>
           <li class="social-item">
             <a href="https://scholar.google.com/citations?hl=de&user=O4kZZWgAAAAJ" class="social-link" target="_blank">
               <ion-icon name="library-outline"></ion-icon>
             </a>
           </li>
-
         </ul>
-
         <div class="separator"></div>
-
       </div>
-
     </aside>
-
-
-
-
-
-    <!--
-      - #main-content
-    -->
-
     <div class="main-content">
 
-      <!--
-        - #NAVBAR
-      -->
-
+      <!-- Navigation -->
       <nav class="navbar">
-
         <ul class="navbar-list">
-
-          <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link id="nav-link-about">About</button>
+          <li>
+            <button class="navbar-link active">About</button>
           </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link id="nav-link-resume">Resume</button>
+          <li>
+            <button class="navbar-link">Resume</button>
           </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link id="nav-link-projects">Projects</button>
+          <li>
+            <button class="navbar-link">Projects</button>
           </li>
-
-          <!--
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Blog</button>
+          <li>
+            <button class="navbar-link">Contact</button>
           </li>
-          -->
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link id="nav-link-contact">Contact</button>
-          </li>
-
         </ul>
-
         <div class="theme-toggle-container">
-          <button class="theme-toggle-switch" id="theme-toggle">
+          <button class="theme-toggle-switch">
             <div class="toggle-slider">
               <ion-icon name="moon-outline" class="moon-icon"></ion-icon>
               <ion-icon name="sunny-outline" class="sun-icon"></ion-icon>
             </div>
           </button>
         </div>
-
       </nav>
 
-
-
-
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about  active" data-page="about">
-
+      <!-- About -->
+      <article class="about active" data-page="about">
         <header>
           <h2 class="h2 article-title">About me</h2>
         </header>
 
         <section class="about-text">
           <p>
-            I'm an applied scientist working on robot learning for manipulation 
+            I'm an applied scientist working on robot learning for manipulation
             at the Microsoft Spatial AI Lab in Zurich, Switzerland.
             I recently graduated with a master's degree in robotics from ETH Zurich. <br>
-            Throughout my studies I spent time at Tesla, Microsoft and McKinsey & Company. 
-            I also led a 38-person engineering student project (Swissloop) for a full year. 
-            I'm passionate about deep tech and AI, especially robot learning. 
+            Throughout my studies I spent time at Tesla, Microsoft and McKinsey & Company.
+            I also led a 38-person engineering student project (Swissloop) for a full year.
+            I'm passionate about deep tech and AI, especially robot learning.
             While I'm a tech enthusiast, I also enjoy managing and coordinating
             fast-paced projects. <br>
             <br>
@@ -249,66 +149,41 @@
           </p>
         </section>
 
-
-        <!--
-          - service
-        -->
-
         <section class="service">
-
-          <!-- <div class="resume-download-container">
-            <a href="./assets/files/Resume - Carl Brander.pdf?v=1" class="resume-download-btn" target="_blank" id="resume-download-btn">
-              <ion-icon name="document-outline"></ion-icon>
-              <span>Resume</span>
-            </a>
-          </div> -->
-
           <h3 class="h3 service-title">Latest Highlights</h3>
-
           <ul class="service-list">
-
             <li class="service-item">
-              <a href="#" class="project-link" data-project="assets/project pages/Swissloop Betrand Piccard.html" id="project-link-swissloop-bertrand-highlight">
+              <a href="#about/Swissloop_Bertrand_Piccard" class="project-link">
                 <div class="service-content-box">
                   <figure class="highlight-img">
                     <img src="./assets/images/thumbnails/swissloop_bertrand_piccard.jpg" alt="Swissloop Bertrand Piccard Project" loading="lazy">
                   </figure>
-                  
                   <h4 class="h4 service-item-title">Swissloop Pod "Bertrand Piccard"</h4>
                 </div>
               </a>
             </li>
-
             <li class="service-item">
-
-              <a href="#" class="project-link" data-project="assets/project pages/Smart_Mirror.html" id="project-link-smart-mirror-highlight">
+              <a href="#about/Smart_Mirror" class="project-link">
                 <div class="service-content-box">
                   <figure class="highlight-img">
                     <img src="./assets/images/thumbnails/Smart_Mirror.jpg" alt="Smart Mirror Project" loading="lazy">
                   </figure>
-                  
                   <h4 class="h4 service-item-title">Gesture Controlled Smart Mirror</h4>
                 </div>
               </a>
-
             </li>
-
             <li class="service-item">
-
-              <a href="#" class="project-link" data-project="assets/project pages/Master_Thesis.html" id="project-link-master-thesis-highlight">
+              <a href="#about/Master_Thesis" class="project-link">
                 <div class="service-content-box">
                   <figure class="highlight-img">
                     <img src="./assets/images/Master_Thesis Project/main figure.jpg" alt="Master's Thesis Research Project" loading="lazy">
                   </figure>
-                  
                   <h4 class="h4 service-item-title">Augmenting VLAs with Spatial Co-Training Robot Data</h4>
                 </div>
               </a>
-
             </li>
-
             <li class="service-item">
-              <a href="#" class="project-link" data-project="assets/project pages/Simulation_Hackathon.html" id="project-link-simulation-hackathon-highlight">
+              <a href="#about/Simulation_Hackathon" class="project-link">
                 <div class="service-content-box">
                   <figure class="highlight-img">
                     <img src="./assets/images/thumbnails/SimulationHackathon.jpg" alt="Simulation Hackathon Project" loading="lazy">
@@ -317,515 +192,367 @@
                 </div>
               </a>
             </li>
-
           </ul>
-
         </section>
 
-
-        <!--
-          - clients
-        -->
-
         <section class="clients">
-
-          <h3 class="h3 clients-title">Previous Affiliations</h3>
-
+          <h3 class="h3">Previous Affiliations</h3>
           <ul class="clients-list has-scrollbar">
-
             <li class="clients-item">
-              <a href="#" onclick="document.getElementById('nav-link-resume').click(); return false;">
+              <a href="#resume/tesla">
                 <img src="./assets/logos/tesla.webp" alt="Tesla">
               </a>
             </li>
-
             <li class="clients-item">
-              <a href="#" onclick="document.getElementById('nav-link-resume').click(); return false;">
+              <a href="#resume/microsoft">
                 <img src="./assets/logos/microsoft.png" alt="Microsoft">
               </a>
             </li>
-
             <li class="clients-item">
-              <a href="#" onclick="document.getElementById('nav-link-resume').click(); return false;">
+              <a href="#resume/mckinsey">
                 <img src="./assets/logos/mckinsey.png" alt="McKinsey">
               </a>
             </li>
-
             <li class="clients-item">
-              <a href="#" onclick="document.getElementById('nav-link-resume').click(); return false;">
+              <a href="#resume/eth">
                 <img src="./assets/logos/ETH-zurich.png" alt="ETH Zurich">
               </a>
             </li>
-
             <li class="clients-item">
-              <a href="#" onclick="document.getElementById('nav-link-resume').click(); return false;">
+              <a href="#resume/swissloop">
                 <img src="./assets/logos/swissloop.png" alt="Swissloop">
               </a>
             </li>
-
             <li class="clients-item">
-              <a href="#" onclick="document.getElementById('nav-link-resume').click(); return false;">
+              <a href="#resume/cvg">
                 <img src="./assets/logos/cvg.png" alt="CVG">
               </a>
             </li>
-
             <li class="clients-item">
-              <a href="#" onclick="document.getElementById('nav-link-resume').click(); return false;">
+              <a href="#projects/3D_Mittelland">
                 <img src="./assets/logos/3d-mittelland.png" alt="3D Mittelland">
               </a>
             </li>
-
             <li class="clients-item">
-              <a href="#" onclick="document.getElementById('nav-link-resume').click(); return false;">
+              <a href="#resume/rpg">
                 <img src="./assets/logos/rpg.png" alt="RPG">
               </a>
             </li>
-
             <li class="clients-item">
-              <a href="#" onclick="document.getElementById('nav-link-resume').click(); return false;">
+              <a href="#resume/pbl">
                 <img src="./assets/logos/pbl.png" alt="PBL">
               </a>
             </li>
-
-            <li class="clients-item">
-              <a href="#" onclick="document.getElementById('nav-link-resume').click(); return false;">
-                <img src="./assets/logos/meta.png" alt="Meta">
-              </a>
-            </li>
-
-            
-
           </ul>
-
         </section>
-
       </article>
 
-
-
-
-
-      <!--
-        - #RESUME
-      -->
-
+      <!-- Resume -->
       <article class="resume" data-page="resume">
-
         <header>
           <h2 class="h2 article-title">Resume</h2>
         </header>
 
         <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Education</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Master's in Robotics, Systems and Control <br>ETH Zurich</h4>
-
-              <span>Sept. 2023 - March 2026</span>
-
-              <p class="timeline-text">
-                Grade: 5.9/6, passed with distinction<br> <br>
-
-                • Master Thesis: "Augmenting VLAs with Spatial Co-Training Robot Data" at the Microsoft Spatial AI Lab<br>
-                • CVPR25 Workshop Publication: “Reading in the Dark with Foveated Event Vision”<br>
-                • Semester Thesis: “Text Reading with Event Cameras” at the Robotics and Perception Group with META Reality Labs<br>
-                • Multiple Hackathons: Nvidia Simulation Hackathon, EF Builders Retreat, HackNation Hackathon<br>
-                • Teaching Assistant for “Robot Learning: From Fundamentals to Foundations” led by Oier Mees<br>
-                • Courses in AI, Computer Vision, Deep Learning, Autonomous Robots & Driving, Perception<br>
-
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Bachelor's in Mechanical Engineering <br>ETH Zurich</h4>
-
-              <span>Sept. 2019 - Aug. 2023</span>
-
-              <p class="timeline-text">
-                Grade: 5.6/6, top 3% of the Graduate Class<br> <br>
-
-                • SAS23 Publication: “Improving Data-Scarce Image Classification through Multimodal Synthetic Data Pretraining”<br>
-                • Student Travel Grant Winner @ SAS23 Conference<br>
-                • Bachelor Thesis: “Deep Sensor Fusion of Camera and ToF Sensors for Obstacle Detection with Nano UAV”<br>
-                • Courses in Control Systems, Stochastics, Data & Algorithms, C++, Mechatronics, Thermo & Fluid Dynamics, Mechanics<br>
-
-              </p>
-
-            </li>
-
-            
-
-          </ol>
-
+          <details>
+            <summary>
+              <span class="icon-box">
+                <ion-icon name="book-outline"></ion-icon>
+              </span>
+              <h3 class="h3">Education</h3>
+              <ion-icon class="summary-chevron" name="chevron-down"></ion-icon>
+            </summary>
+            <ol class="timeline-list">
+              <li class="timeline-item" data-org="eth">
+                <h4 class="h4 timeline-item-title">Master's in Robotics, Systems and Control <br>ETH Zurich</h4>
+                <span>Sept. 2023 - March 2026</span>
+                <p class="timeline-text">
+                  Grade: 5.9/6, passed with distinction<br> <br>
+                  <mark data-org="cvg">• Master Thesis: "Augmenting VLAs with Spatial Co-Training Robot Data" at the Microsoft Spatial AI Lab</mark><br>
+                  • CVPR25 Workshop Publication: “Reading in the Dark with Foveated Event Vision”<br>
+                  <mark data-org="rpg">• Semester Thesis: “Text Reading with Event Cameras” at the Robotics and Perception Group with META Reality Labs</mark><br>
+                  • Multiple Hackathons: Nvidia Simulation Hackathon, EF Builders Retreat, HackNation Hackathon<br>
+                  • Teaching Assistant for “Robot Learning: From Fundamentals to Foundations” led by Oier Mees<br>
+                  • Courses in AI, Computer Vision, Deep Learning, Autonomous Robots & Driving, Perception<br>
+                </p>
+              </li>
+              <li class="timeline-item" data-org="eth">
+                <h4 class="h4 timeline-item-title">Bachelor's in Mechanical Engineering <br>ETH Zurich</h4>
+                <span>Sept. 2019 - Aug. 2023</span>
+                <p class="timeline-text">
+                  Grade: 5.6/6, top 3% of the Graduate Class<br> <br>
+                  • SAS23 Publication: “Improving Data-Scarce Image Classification through Multimodal Synthetic Data Pretraining”<br>
+                  • Student Travel Grant Winner @ SAS23 Conference<br>
+                  <mark data-org="pbl">• Bachelor Thesis: “Deep Sensor Fusion of Camera and ToF Sensors for Obstacle Detection with Nano UAV”</mark><br>
+                  • Courses in Control Systems, Stochastics, Data & Algorithms, C++, Mechatronics, Thermo & Fluid Dynamics, Mechanics<br>
+                </p>
+              </li>
+            </ol>
+          </details>
         </section>
 
         <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Experience</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Applied Scientist 2<br> Microsoft Spatial AI Lab</h4>
-
-              <span>April 2026 - Present</span>
-
-              <p class="timeline-text">
-                • Building a first-principled, modular robot learning monorepo from the ground up for world model and VLA robot manipulation research
-                • Co-Supervising, Grading, Mentoring and Hiring up to 7 master and semester thesis students at a time
-                • Building agentic robot learning policies for executive-level demonstrations and research publications
-                • Co-Authoring research papers on robot learning and VLA advancements  
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Thesis Student<br> Microsoft Spatial AI Lab</h4>
-
-              <span>July 2025 - March 2026</span>
-
-              <p class="timeline-text">
-                • Thesis Topic: Augmenting VLAs with Spatial Co-Training Robot Data<br>
-                • Building IsaacLab VR teleoperation data collection and modular policy evaluation pipeline for mobile robot from scratch<br>
-                • Building a SOTA domain-agnostic spatial labeling pipeline for monocular RGB internet/robotics data<br>
-                • VLM and VLA finetuning on synthetic and real-world robot and VQA data
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Digital Technology Consulting Intern <br>McKinsey & Company</h4>
-
-              <span>April 2025 - June 2025</span>
-
-              <p class="timeline-text">
-                • Led and took full ownership over an end-to-end agile transformation for a 400-person technology division at one of
-                Brazil’s largest financial institutions, focusing on agile coaching, process redesign, and delivery acceleration.<br>
-                • Led the design and analysis of a four-country market-growth survey for a top-10 global pharmaceutical company,
-                building sophisticated Excel models that informed cross-country leadership of strategic growth insights.<br>
-                • Received full-time return offer as both Digital and Integrative Fellow Consultant<br>
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Technical Program Management Intern <br>Tesla</h4>
-
-              <span>Sept. 2023 - May 2024</span>
-
-              <p class="timeline-text">
-                • Took ownership of six low-voltage controller programs from scope definition and design to validation,
-                leading multiple cross-functional teams to deliver functional products on time for vehicle development milestones.<br>
-                • Consolidated inputs across Tesla into executive reviews, highlighting risks and opportunities to VPs and Directors.<br>
-                • Used JIRA, ThinkCell, Confluence, and MS Office to manage, visualize, and communicate risks, increase efficiency, and
-                unblock progress in time-critical programs (Optimus Humanoid Robot, Robotaxi, New Model 3 and Y, Cybertruck).<br>
-                • Devised a workflow to improve controller end-of-line throughput by ~50% for the early-stage Optimus R&D Program.<br>
-                • Received full-time return offer as TPM for both Optimus and vehicle teams<br>
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Project Lead <br> Swissloop</h4>
-
-              <span>Sept. 2022 - Aug. 2023</span>
-
-              <p class="timeline-text">
-                • Led a multidisciplinary student project at ETH Zurich consisting of 38 students (12 working full-time), building a fully
-                magnetically levitating Hyperloop prototype and winning the European Hyperloop week in Edinburgh, Scotland.<br>
-                • Executing tight time schedules to meet engineering milestones, overseeing marketing, finances, engineering, and
-                hiring, while creating tools to increase efficiency throughout the season and motivating the team.<br>
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Focus Coach <br> ETH Zurich</h4>
-
-              <span>Sept. 2022 - July 2023</span>
-
-              <p class="timeline-text">
-                • Coaching and grading eight focus students through their project year while setting them up for success.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Electrical Integration Engineer <br> Swissloop</h4>
-
-              <span>Sept. 2021 - Aug. 2022</span>
-
-              <p class="timeline-text">
-                • Working in a team of 12 full-time engineers developing a topology-optimized 3D-printed heatsink, compact subsystem
-                integration, and cabling/EMC solutions to enable the development of a cargo-transporting Hyperloop prototype.<br>
-              </p>
-
-            </li>
-
-          </ol>
-
+          <details>
+            <summary>
+              <span class="icon-box">
+                <!-- Icon: Streamline Ultimate (streamlinehq.com), CC BY 4.0 -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="1.25em" height="1.25em" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="m9.25 18.876l-6.512-4.682m3.002-2.673l5.143 3.813M.751 11.751a2.5 2.5 0 1 0 5 0a2.5 2.5 0 0 0-5 0m4.886-.746l5.611-5.465m-.856-3.962L1.257 10.25m8.492-7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 0 0-5 0m6.545 4.132l-2.3-2.35m1.756 3.719a2 2 0 1 0 4 0a2 2 0 0 0-4 0"/><path d="M19.7 8.3a3 3 0 0 1 3.55 2.951m-3 3A3 3 0 0 1 17.3 10.7M1 23.251h22m-13.75 0V18a3 3 0 0 1 6 0v5.25"/></g></svg>
+              </span>
+              <h3 class="h3">Experience</h3>
+              <ion-icon class="summary-chevron" name="chevron-down"></ion-icon>
+            </summary>
+            <ol class="timeline-list">
+              <li class="timeline-item" data-org="microsoft">
+                <h4 class="h4 timeline-item-title">Applied Scientist 2<br> Microsoft Spatial AI Lab</h4>
+                <span>April 2026 - Present</span>
+                <p class="timeline-text">
+                  • Building a first-principled, modular robot learning monorepo from the ground up for world model and VLA robot manipulation research<br>
+                  • Co-Supervising, Grading, Mentoring and Hiring up to 7 master and semester thesis students at a time<br>
+                  • Building agentic robot learning policies for executive-level demonstrations and research publications<br>
+                  • Co-Authoring research papers on robot learning and VLA advancements
+                </p>
+              </li>
+              <li class="timeline-item" data-org="microsoft">
+                <h4 class="h4 timeline-item-title">Thesis Student<br> Microsoft Spatial AI Lab</h4>
+                <span>July 2025 - March 2026</span>
+                <p class="timeline-text">
+                  • Thesis Topic: Augmenting VLAs with Spatial Co-Training Robot Data<br>
+                  • Building IsaacLab VR teleoperation data collection and modular policy evaluation pipeline for mobile robot from scratch<br>
+                  • Building a SOTA domain-agnostic spatial labeling pipeline for monocular RGB internet/robotics data<br>
+                  • VLM and VLA finetuning on synthetic and real-world robot and VQA data
+                </p>
+              </li>
+              <li class="timeline-item" data-org="mckinsey">
+                <h4 class="h4 timeline-item-title">Digital Technology Consulting Intern <br>McKinsey & Company</h4>
+                <span>April 2025 - June 2025</span>
+                <p class="timeline-text">
+                  • Led and took full ownership over an end-to-end agile transformation for a 400-person technology division at one of
+                  Brazil’s largest financial institutions, focusing on agile coaching, process redesign, and delivery acceleration.<br>
+                  • Led the design and analysis of a four-country market-growth survey for a top-10 global pharmaceutical company,
+                  building sophisticated Excel models that informed cross-country leadership of strategic growth insights.<br>
+                  • Received full-time return offer as both Digital and Integrative Fellow Consultant<br>
+                </p>
+              </li>
+              <li class="timeline-item" data-org="tesla">
+                <h4 class="h4 timeline-item-title">Technical Program Management Intern <br>Tesla</h4>
+                <span>Sept. 2023 - May 2024</span>
+                <p class="timeline-text">
+                  • Took ownership of six low-voltage controller programs from scope definition and design to validation,
+                  leading multiple cross-functional teams to deliver functional products on time for vehicle development milestones.<br>
+                  • Consolidated inputs across Tesla into executive reviews, highlighting risks and opportunities to VPs and Directors.<br>
+                  • Used JIRA, ThinkCell, Confluence, and MS Office to manage, visualize, and communicate risks, increase efficiency, and
+                  unblock progress in time-critical programs (Optimus Humanoid Robot, Robotaxi, New Model 3 and Y, Cybertruck).<br>
+                  • Devised a workflow to improve controller end-of-line throughput by ~50% for the early-stage Optimus R&D Program.<br>
+                  • Received full-time return offer as TPM for both Optimus and vehicle teams<br>
+                </p>
+              </li>
+              <li class="timeline-item" data-org="swissloop">
+                <h4 class="h4 timeline-item-title">Project Lead <br> Swissloop</h4>
+                <span>Sept. 2022 - Aug. 2023</span>
+                <p class="timeline-text">
+                  • Led a multidisciplinary student project at ETH Zurich consisting of 38 students (12 working full-time), building a fully
+                  magnetically levitating Hyperloop prototype and winning the European Hyperloop week in Edinburgh, Scotland.<br>
+                  • Executing tight time schedules to meet engineering milestones, overseeing marketing, finances, engineering, and
+                  hiring, while creating tools to increase efficiency throughout the season and motivating the team.<br>
+                </p>
+              </li>
+              <li class="timeline-item" data-org="eth swissloop">
+                <h4 class="h4 timeline-item-title">Focus Coach <br> ETH Zurich</h4>
+                <span>Sept. 2022 - July 2023</span>
+                <p class="timeline-text">
+                  • Coaching and grading eight focus students through their project year while setting them up for success.
+                </p>
+              </li>
+              <li class="timeline-item" data-org="swissloop">
+                <h4 class="h4 timeline-item-title">Electrical Integration Engineer <br> Swissloop</h4>
+                <span>Sept. 2021 - Aug. 2022</span>
+                <p class="timeline-text">
+                  • Working in a team of 12 full-time engineers developing a topology-optimized 3D-printed heatsink, compact subsystem
+                  integration, and cabling/EMC solutions to enable the development of a cargo-transporting Hyperloop prototype.<br>
+                </p>
+              </li>
+            </ol>
+          </details>
         </section>
 
         <section class="skill">
-
-          <h3 class="h3 skills-title">Skills</h3>
-
-          <div class="skills-categories">
-
-            <!-- Technical Skills -->
-            <div class="skills-category">
-              <h4 class="h4 category-title">Technical</h4>
-
-              <div class="skills-subcategory">
-                <h5 class="h5 subcategory-title">Robot Learning</h5>
-                <div class="skills-tags">
-                  <span class="skill-tag">VLAs</span>
-                  <span class="skill-tag">VLA eCoT Reasoning</span>
-                  <span class="skill-tag">Diffusion and Flow Matching Policies</span>
-                  <span class="skill-tag">Spatial Co-Training</span>
-                  <span class="skill-tag">Agentic Policy Orchestration</span>
-                  <span class="skill-tag">High Performance Dataloading</span>
-                  <span class="skill-tag">Video Action Models</span>
-                  <span class="skill-tag">JEPAs</span>
+          <details>
+            <summary>
+              <span class="icon-box">
+                <ion-icon name="bulb-outline"></ion-icon>
+              </span>
+              <h3 class="h3">Skills</h3>
+              <ion-icon class="summary-chevron" name="chevron-down"></ion-icon>
+            </summary>
+            <div class="skills-categories">
+              <div class="skills-category">
+                <h4 class="h4 category-title">Technical</h4>
+                <div class="skills-subcategory">
+                  <h5 class="h5 subcategory-title">Robot Learning</h5>
+                  <div class="skills-tags">
+                    <span class="skill-tag">VLAs</span>
+                    <span class="skill-tag">VLA eCoT Reasoning</span>
+                    <span class="skill-tag">Diffusion and Flow Matching Policies</span>
+                    <span class="skill-tag">Spatial Co-Training</span>
+                    <span class="skill-tag">Agentic Policy Orchestration</span>
+                    <span class="skill-tag">High Performance Dataloading</span>
+                    <span class="skill-tag">Video Action Models</span>
+                    <span class="skill-tag">JEPAs</span>
+                  </div>
+                </div>
+                <div class="skills-subcategory">
+                  <h5 class="h5 subcategory-title">Programming</h5>
+                  <div class="skills-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Agentic Coding</span>
+                    <span class="skill-tag">PyTorch</span>
+                    <span class="skill-tag">C++</span>
+                    <span class="skill-tag">LaTeX</span>
+                  </div>
+                </div>
+                <div class="skills-subcategory">
+                  <h5 class="h5 subcategory-title">Simulation & Design</h5>
+                  <div class="skills-tags">
+                    <span class="skill-tag">MuJoCo</span>
+                    <span class="skill-tag">IsaacLab</span>
+                    <span class="skill-tag">SiemensNX</span>
+                    <span class="skill-tag">Enovia</span>
+                    <span class="skill-tag">FloEFD</span>
+                  </div>
+                </div>
+                <div class="skills-subcategory">
+                  <h5 class="h5 subcategory-title">General</h5>
+                  <div class="skills-tags">
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">Linux</span>
+                    <span class="skill-tag">Proxmox</span>
+                    <span class="skill-tag">ROS2</span>
+                    <span class="skill-tag">Git</span>
+                  </div>
                 </div>
               </div>
-              
-              <div class="skills-subcategory">
-                <h5 class="h5 subcategory-title">Programming</h5>
-                <div class="skills-tags">
-                  <span class="skill-tag">Python</span>
-                  <span class="skill-tag">Agentic Coding</span>
-                  <span class="skill-tag">PyTorch</span>
-                  <span class="skill-tag">C++</span>
-                  <span class="skill-tag">LaTeX</span>
+              <div class="skills-category">
+                <h4 class="h4 category-title">Operational</h4>
+                <div class="skills-subcategory">
+                  <h5 class="h5 subcategory-title">Software</h5>
+                  <div class="skills-tags">
+                    <span class="skill-tag">ThinkCell</span>
+                    <span class="skill-tag">MS Office</span>
+                    <span class="skill-tag">JIRA</span>
+                    <span class="skill-tag">Confluence</span>
+                    <span class="skill-tag">Trello</span>
+                  </div>
                 </div>
-              </div>
-
-              <div class="skills-subcategory">
-                <h5 class="h5 subcategory-title">Simulation & Design</h5>
-                <div class="skills-tags">
-                  <span class="skill-tag">MuJoCo</span>
-                  <span class="skill-tag">IsaacLab</span>
-                  <span class="skill-tag">SiemensNX</span>
-                  <span class="skill-tag">Enovia</span>
-                  <span class="skill-tag">FloEFD</span>
-
-                </div>
-              </div>
-
-              <div class="skills-subcategory">
-                <h5 class="h5 subcategory-title">General</h5>
-                <div class="skills-tags">
-                  <span class="skill-tag">Docker</span>
-                  <span class="skill-tag">Linux</span>
-                  <span class="skill-tag">Proxmox</span>
-                  <span class="skill-tag">ROS2</span>
-                  <span class="skill-tag">Git</span>
-
-
-                </div>
-              </div>
-            </div>
-
-            <!-- Operational Skills -->
-            <div class="skills-category">
-              <h4 class="h4 category-title">Operational</h4>
-              
-              <div class="skills-subcategory">
-                <h5 class="h5 subcategory-title">Software</h5>
-                <div class="skills-tags">
-                  <span class="skill-tag">ThinkCell</span>
-                  <span class="skill-tag">MS Office</span>
-                  <span class="skill-tag">JIRA</span>
-                  <span class="skill-tag">Confluence</span>
-                  <span class="skill-tag">Trello</span>
-                  
-                </div>
-              </div>
-
-              <div class="skills-subcategory">
-                <h5 class="h5 subcategory-title">Soft Skills</h5>
-                <div class="skills-tags">
-                  <span class="skill-tag">Stakeholder Management</span>
-                  <span class="skill-tag">Time Management</span>
-                  <span class="skill-tag">Strict Prioritization</span>
-                  
+                <div class="skills-subcategory">
+                  <h5 class="h5 subcategory-title">Soft Skills</h5>
+                  <div class="skills-tags">
+                    <span class="skill-tag">Stakeholder Management</span>
+                    <span class="skill-tag">Time Management</span>
+                    <span class="skill-tag">Strict Prioritization</span>
+                  </div>
                 </div>
               </div>
             </div>
-
-          </div>
-
+          </details>
         </section>
 
         <section class="skill">
-
-          <h3 class="h3 skills-title">Languages</h3>
-
-          <ul class="skills-list content-card">
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">English</h5>
-                <data value="100">100%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 100%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">German</h5>
-                <data value="100">100%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 100%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Swiss German</h5>
-                <data value="100">100%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 100%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">French</h5>
-                <data value="40">40%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 40%;"></div>
-              </div>
-
-            </li>
-
-          </ul>
-
+          <details>
+            <summary>
+              <span class="icon-box">
+                <ion-icon name="language-outline"></ion-icon>
+              </span>
+              <h3 class="h3">Languages</h3>
+              <ion-icon class="summary-chevron" name="chevron-down"></ion-icon>
+            </summary>
+            <ul class="skills-list content-card">
+              <li class="skills-item">
+                <div class="title-wrapper">
+                  <h5 class="h5">English</h5>
+                  <data value="100">100%</data>
+                </div>
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" style="width: 100%;"></div>
+                </div>
+              </li>
+              <li class="skills-item">
+                <div class="title-wrapper">
+                  <h5 class="h5">German</h5>
+                  <data value="100">100%</data>
+                </div>
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" style="width: 100%;"></div>
+                </div>
+              </li>
+              <li class="skills-item">
+                <div class="title-wrapper">
+                  <h5 class="h5">Swiss German</h5>
+                  <data value="100">100%</data>
+                </div>
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" style="width: 100%;"></div>
+                </div>
+              </li>
+              <li class="skills-item">
+                <div class="title-wrapper">
+                  <h5 class="h5">French</h5>
+                  <data value="40">40%</data>
+                </div>
+                <div class="skill-progress-bg">
+                  <div class="skill-progress-fill" style="width: 40%;"></div>
+                </div>
+              </li>
+            </ul>
+          </details>
         </section>
-
       </article>
 
-
-
-
-
-      <!--
-        - #PROJECTS
-      -->
-
+      <!-- Projects -->
       <article class="portfolio" data-page="projects">
-
         <header>
           <h2 class="h2 article-title">Projects</h2>
         </header>
 
         <section class="projects">
-
           <ul class="filter-list">
-
             <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
+              <button class="active" data-filter>All</button>
             </li>
-
             <li class="filter-item">
-              <button data-filter-btn>Personal</button>
+              <button data-filter>Personal</button>
             </li>
-
-
-
             <li class="filter-item">
-              <button data-filter-btn>Student</button>
+              <button data-filter>Student</button>
             </li>
-
             <li class="filter-item">
-              <button data-filter-btn>Research</button>
+              <button data-filter>Research</button>
             </li>
-
           </ul>
-
           <div class="filter-select-box">
-
-            <button class="filter-select" data-select>
-
-              <div class="select-value" data-selecct-value>Select category</div>
-
+            <button class="filter-select">
+              <div class="select-value">Select category</div>
               <div class="select-icon">
                 <ion-icon name="chevron-down"></ion-icon>
               </div>
-
             </button>
-
             <ul class="select-list">
-
               <li class="select-item">
-                <button data-select-item>All</button>
+                <button data-filter>All</button>
               </li>
-
               <li class="select-item">
-                <button data-select-item>Personal</button>
+                <button data-filter>Personal</button>
               </li>
-
-
-
               <li class="select-item">
-                <button data-select-item>Student</button>
+                <button data-filter>Student</button>
               </li>
-
               <li class="select-item">
-                <button data-select-item>Research</button>
+                <button data-filter>Research</button>
               </li>
-
             </ul>
-
           </div>
-
           <ul class="project-list">
-
-            <!-- Workplace Display Personal Project -->
-            <li class="project-item active" data-filter-item data-category="personal">
-              <a href="#" class="project-link" data-project="assets/project pages/Workplace_Display.html">
+            <li class="project-item active" data-category="personal">
+              <a href="#projects/Workplace_Display" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
                     <ion-icon name="eye-outline"></ion-icon>
@@ -836,10 +563,8 @@
                 <p class="project-category">Personal – 2026</p>
               </a>
             </li>
-
-            <!-- Simulation Hackathon Student Project -->
-            <li class="project-item active" data-filter-item data-category="student">
-              <a href="#" class="project-link" data-project="assets/project pages/Simulation_Hackathon.html" id="project-link-simulation-hackathon">
+            <li class="project-item active" data-category="student">
+              <a href="#projects/Simulation_Hackathon" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
                     <ion-icon name="eye-outline"></ion-icon>
@@ -850,30 +575,20 @@
                 <p class="project-category">Student – 2025</p>
               </a>
             </li>
-            
-            <!-- Solar Home Personal Project -->
-            <li class="project-item active" data-filter-item data-category="personal">
-              <a href="#" class="project-link" data-project="assets/project pages/Solar_Home.html">
-
+            <li class="project-item active" data-category="personal">
+              <a href="#projects/Solar_Home" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
                     <ion-icon name="eye-outline"></ion-icon>
                   </div>
-
                   <img src="./assets/images/thumbnails/solar_home.jpg" alt="Solar Home Project" loading="lazy">
                 </figure>
-
                 <h3 class="project-title">Next Level Solar Home Automation</h3>
-
-                
                 <p class="project-category">Personal – 2021–2025</p>
-
               </a>
             </li>
-
-            <!-- JobAgent Personal Project -->
-            <li class="project-item active" data-filter-item data-category="personal">
-              <a href="#" class="project-link" data-project="assets/project pages/JobAgent.html">
+            <li class="project-item active" data-category="personal">
+              <a href="#projects/JobAgent" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
                     <ion-icon name="eye-outline"></ion-icon>
@@ -884,90 +599,44 @@
                 <p class="project-category">Personal – 2025</p>
               </a>
             </li>
-
-            
-
-            <!-- Master's Thesis Research Project -->
-            <li class="project-item active" data-filter-item data-category="research">
-              <a href="#" class="project-link" data-project="assets/project pages/Master_Thesis.html" id="project-link-master-thesis">
-
+            <li class="project-item active" data-category="research">
+              <a href="#projects/Master_Thesis" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
                     <ion-icon name="eye-outline"></ion-icon>
                   </div>
-
                   <img src="./assets/images/Master_Thesis Project/main figure.jpg" alt="Master's Thesis Research Project" loading="lazy">
                 </figure>
-
                 <h3 class="project-title">Augmenting VLAs with Spatial Co-Training Robot Data</h3>
-
-                
                 <p class="project-category">Research – 2026</p>
-
               </a>
             </li>
-
-            <!-- CVPRW 2025 Research Project -->
-            <li class="project-item active" data-filter-item data-category="research">
-              <a href="#" class="project-link" data-project="assets/project pages/CVPRW 2025.html">
-
+            <li class="project-item active" data-category="research">
+              <a href="#projects/CVPRW_2025" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
                     <ion-icon name="eye-outline"></ion-icon>
                   </div>
-
                   <img src="./assets/images/thumbnails/CVPRW25_Paper.jpg" alt="CVPRW Research Project" loading="lazy">
                 </figure>
-
                 <h3 class="project-title">Egocentric Event Vision OCR at CVPRW25</h3>
-
-                
                 <p class="project-category">Research – 2025</p>
-
               </a>
             </li>
-
-            <!-- Smart Home Zurich Personal Project -->
-            <!-- <li class="project-item active" data-filter-item data-category="personal">
-              <a href="#" class="project-link" data-project="assets/project pages/Smart_Home_Zurich.html">
+            <li class="project-item active" data-category="personal">
+              <a href="#projects/Smart_Mirror" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
                     <ion-icon name="eye-outline"></ion-icon>
                   </div>
-                  <img src="./assets/images/thumbnails/SmartHomeZurich.jpg" alt="Smart Home Zurich Project" loading="lazy">
-                </figure>
-                <h3 class="project-title">The Smart Home of the Future</h3>
-                <p class="project-category">Personal – 2021–2025</p>
-              </a>
-            </li> 
-            -->
-
-
-            <!-- Smart Mirror Personal Project -->
-            <li class="project-item active" data-filter-item data-category="personal">
-              <a href="#" class="project-link" data-project="assets/project pages/Smart_Mirror.html">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
                   <img src="./assets/images/thumbnails/Smart_Mirror.jpg" alt="Smart Mirror Project" loading="lazy">
                 </figure>
-
                 <h3 class="project-title">Gesture Controlled Smart Mirror</h3>
-
-                
                 <p class="project-category">Personal – 2024</p>
-
               </a>
             </li>
-
-            
-
-            <!-- Swissloop Bertrand Piccard Project (Student Project Modal) -->
-            <li class="project-item active" data-filter-item data-category="student">
-              <a href="#" class="project-link" data-project="assets/project pages/Swissloop Betrand Piccard.html" id="project-link-swissloop-bertrand-student">
+            <li class="project-item active" data-category="student">
+              <a href="#projects/Swissloop_Bertrand_Piccard" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
                     <ion-icon name="eye-outline"></ion-icon>
@@ -975,38 +644,23 @@
                   <img src="./assets/images/thumbnails/swissloop_bertrand_piccard.jpg" alt="Swissloop Bertrand Piccard Project" loading="lazy">
                 </figure>
                 <h3 class="project-title">Swissloop Pod “Bertrand Piccard”</h3>
-                
                 <p class="project-category">Student – 2023</p>
               </a>
             </li>
-
-
-            <!-- SAS 2023 Research Project -->
-            <li class="project-item active" data-filter-item data-category="research">
-              <a href="#" class="project-link" data-project="assets/project pages/SAS 2023.html">
-
+            <li class="project-item active" data-category="research">
+              <a href="#projects/SAS_2023" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
                     <ion-icon name="eye-outline"></ion-icon>
                   </div>
-
                   <img src="./assets/images/thumbnails/SAS23_Paper.jpg" alt="SAS 2023 Research Project" loading="lazy">
                 </figure>
-
                 <h3 class="project-title">Multimodal Synthetic Data Pretraining SAS23</h3>
-
-                
                 <p class="project-category">Research – 2023</p>
-
               </a>
             </li>
-
-       
-
-            
-            <!-- Bachelor Thesis Research Project -->
-            <li class="project-item active" data-filter-item data-category="research">
-              <a href="#" class="project-link" data-project="assets/project pages/Bachelor_Thesis.html">
+            <li class="project-item active" data-category="research">
+              <a href="#projects/Bachelor_Thesis" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
                     <ion-icon name="eye-outline"></ion-icon>
@@ -1014,35 +668,23 @@
                   <img src="./assets/images/thumbnails/Bachelor_Thesis.jpg" alt="Bachelor Thesis Project" loading="lazy">
                 </figure>
                 <h3 class="project-title">Deep Sensor Fusion for Nano-UAVs</h3>
-                
                 <p class="project-category">Research – 2023</p>
               </a>
             </li>
-
-            <!-- Swissloop Lavinia Heisenberg Student Project -->
-            <li class="project-item active" data-filter-item data-category="student">
-              <a href="#" class="project-link" data-project="assets/project pages/Swissloop Lavinia Heisenberg.html" id="project-link-swissloop-lavinia-student">
-
+            <li class="project-item active" data-category="student">
+              <a href="#projects/Swissloop_Lavinia_Heisenberg" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
                     <ion-icon name="eye-outline"></ion-icon>
                   </div>
-
                   <img src="./assets/images/thumbnails/Swissloop_Lavinia_Heisenberg.jpg" alt="Swissloop Lavinia Heisenberg Project" loading="lazy">
                 </figure>
-
                 <h3 class="project-title">Swissloop Pod “Lavinia Heisenberg”</h3>
-
-                
                 <p class="project-category">Student – 2022</p>
-
               </a>
             </li>
-
-
-            <!-- 3D Mittelland Personal Project -->
-            <li class="project-item active" data-filter-item data-category="personal">
-              <a href="#" class="project-link" data-project="assets/project pages/3D_Mittelland.html">
+            <li class="project-item active" data-category="personal">
+              <a href="#projects/3D_Mittelland" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
                     <ion-icon name="eye-outline"></ion-icon>
@@ -1053,231 +695,67 @@
                 <p class="project-category">Personal – 2020–2022</p>
               </a>
             </li>
-
-            
-
-            
-
-            <!-- More Projects Coming Soon Placeholder -->
-            <li class="project-item active" data-filter-item data-category="personal">
-              <a href="#" class="project-link" tabindex="-1" style="pointer-events: none; cursor: default;">
+            <li class="project-item active" data-category="personal">
+              <a class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
                     <ion-icon name="ellipsis-horizontal-outline"></ion-icon>
                   </div>
-                  <img src="./assets/images/thumbnails/More Projects Coming.jpg" alt="More projects coming soon" style="width: 100%; aspect-ratio: 16/9; border-radius: 12px; object-fit: cover;" loading="lazy">
+                  <img src="./assets/images/thumbnails/More Projects Coming.jpg" alt="More projects coming soon" loading="lazy">
                 </figure>
                 <h3 class="project-title">More projects coming soon...</h3>
                 <p class="project-category">Stay tuned!</p>
               </a>
             </li>
-
           </ul>
-
         </section>
-
       </article>
 
-
-
-      <!--
-        - #CONTACT
-      -->
-
+      <!-- Contact -->
       <article class="contact" data-page="contact">
-
         <header>
           <h2 class="h2 article-title">Contact</h2>
         </header>
 
         <section class="contact-form">
-
           <h3 class="h3 form-title">Contact Form</h3>
-
           <p class="contact-intro">
             Send me a message on <a href="https://linkedin.com/in/carl-brander/" target="_blank">LinkedIn</a> or via this form
           </p>
-
-          <form action="https://formspree.io/f/mzzglnyn" method="POST" class="form" data-form>
-
+          <form action="https://formspree.io/f/mzzglnyn" method="POST" class="form">
             <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
-
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
+              <input type="text" name="fullname" class="form-input" placeholder="Full name" required>
+              <input type="email" name="email" class="form-input" placeholder="Email address" required>
             </div>
-
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-
-            <button class="form-btn" type="submit" disabled data-form-btn>
+            <textarea name="message" class="form-input" placeholder="Your Message" required></textarea>
+            <button class="form-btn" type="submit" disabled>
               <ion-icon name="paper-plane"></ion-icon>
               <span>Send Message</span>
             </button>
-
           </form>
-
           <p class="contact-disclaimer">
             <em>For privacy reasons, my email, phone number, and exact location are not published. Please fill out the form above to contact me directly.</em>
           </p>
-
         </section>
-
       </article>
-
     </div>
-
   </main>
 
-  <!--
-    - #PROJECT MODAL
-  -->
-  <div class="project-modal-container" data-project-modal>
-    <div class="project-modal-overlay" data-project-modal-overlay></div>
+  <!-- Project popup, filled from assets/project pages/ -->
+  <div class="project-modal-container">
+    <div class="project-modal-overlay"></div>
     <div class="project-modal">
-      <button class="project-modal-close-btn" data-project-modal-close>
+      <button class="project-modal-close-btn">
         <ion-icon name="close-outline"></ion-icon>
       </button>
-      <div class="project-modal-content" data-project-modal-content>
-        <!-- Project content will be loaded here -->
+      <div class="project-modal-content">
       </div>
     </div>
   </div>
 
-
-
-
-
-
-
-
-  <!--
-    - custom js link
-  -->
-  <script src="./assets/js/script.js?v=1"></script>
-  <script>
-
-    // GoatCounter event tracking for project modal open
-    document.getElementById('project-link-cvprw2025')?.addEventListener('click', function() {
-      if (window.goatcounter) {
-        goatcounter.count({ path: '/project/CVPRW-2025' });
-      }
-    });
-
-    // GoatCounter event tracking for Master's Thesis project modal open
-    document.getElementById('project-link-master-thesis-highlight')?.addEventListener('click', function() {
-      if (window.goatcounter) {
-        goatcounter.count({ path: '/project/Master-Thesis' });
-      }
-    });
-    document.getElementById('project-link-master-thesis')?.addEventListener('click', function() {
-      if (window.goatcounter) {
-        goatcounter.count({ path: '/project/Master-Thesis' });
-      }
-    });
-
-    // GoatCounter event tracking for SAS23 project modal open
-    document.getElementById('project-link-sas2023')?.addEventListener('click', function() {
-      if (window.goatcounter) {
-        goatcounter.count({ path: '/project/SAS23' });
-      }
-    });
-
-    // GoatCounter event tracking for Swissloop Lavinia Heisenberg project modal open (highlight)
-    document.getElementById('project-link-swissloop-lavinia-highlight')?.addEventListener('click', function() {
-      if (window.goatcounter) {
-        goatcounter.count({ path: '/project/Swissloop-Lavinia-Heisenberg' });
-      }
-    });
-    // GoatCounter event tracking for Swissloop Lavinia Heisenberg project modal open (student)
-    document.getElementById('project-link-swissloop-lavinia-student')?.addEventListener('click', function() {
-      if (window.goatcounter) {
-        goatcounter.count({ path: '/project/Swissloop-Lavinia-Heisenberg' });
-      }
-    });
-
-    // GoatCounter event tracking for Swissloop Bertrand Piccard project modal open (highlight)
-    document.getElementById('project-link-swissloop-bertrand-highlight')?.addEventListener('click', function() {
-      if (window.goatcounter) {
-        goatcounter.count({ path: '/project/Swissloop-Bertrand-Piccard' });
-      }
-    });
-    // GoatCounter event tracking for Swissloop Bertrand Piccard project modal open (student)
-    document.getElementById('project-link-swissloop-bertrand-student')?.addEventListener('click', function() {
-      if (window.goatcounter) {
-        goatcounter.count({ path: '/project/Swissloop-Bertrand-Piccard' });
-      }
-    });
-
-    // GoatCounter event tracking for Smart Mirror project modal open (highlight)
-    document.getElementById('project-link-smart-mirror-highlight')?.addEventListener('click', function() {
-      if (window.goatcounter) {
-        goatcounter.count({ path: '/project/Smart-Mirror' });
-      }
-    });
-
-    // GoatCounter event tracking for Smart Mirror project modal open (personal)
-    document.querySelector('[data-project="assets/project pages/Smart_Mirror.html"]')?.addEventListener('click', function() {
-      if (window.goatcounter) {
-        goatcounter.count({ path: '/project/Smart-Mirror' });
-      }
-    });
-
-    // GoatCounter event tracking for Solar Home project modal open (personal)
-    document.querySelector('[data-project="assets/project pages/Solar_Home.html"]')?.addEventListener('click', function() {
-      if (window.goatcounter) {
-        goatcounter.count({ path: '/project/Solar-Home' });
-      }
-    });
-
-    // GoatCounter event tracking for Solar Home project modal open (highlight)
-    document.getElementById('project-link-solar-home-highlight')?.addEventListener('click', function() {
-      if (window.goatcounter) {
-        goatcounter.count({ path: '/project/Solar-Home' });
-      }
-    });
-
-    // GoatCounter event tracking for navigation
-    document.getElementById('nav-link-about')?.addEventListener('click', function() {
-      if (window.goatcounter) {
-        goatcounter.count({ path: '/page/about' });
-      }
-    });
-    document.getElementById('nav-link-resume')?.addEventListener('click', function() {
-      if (window.goatcounter) {
-        goatcounter.count({ path: '/page/resume' });
-      }
-    });
-    document.getElementById('nav-link-projects')?.addEventListener('click', function() {
-      if (window.goatcounter) {
-        goatcounter.count({ path: '/page/projects' });
-      }
-    });
-    document.getElementById('nav-link-contact')?.addEventListener('click', function() {
-      if (window.goatcounter) {
-        goatcounter.count({ path: '/page/contact' });
-      }
-    });
-
-    // GoatCounter event tracking for Bachelor Thesis project modal open
-    document.querySelector('[data-project="assets/project pages/Bachelor_Thesis.html"]')?.addEventListener('click', function() {
-      if (window.goatcounter) {
-        goatcounter.count({ path: '/project/Bachelor-Thesis' });
-      }
-    });
-
-    // GoatCounter event tracking for Simulation Hackathon project modal open
-    document.getElementById('project-link-simulation-hackathon')?.addEventListener('click', function() {
-      if (window.goatcounter) {
-        goatcounter.count({ path: '/project/Simulation-Hackathon' });
-      }
-    });
-  </script>
-
-  <!--
-    - ionicon link
-  -->
+  <script src="./assets/js/script.js?v=5"></script>
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
 </body>
 
 </html>

@@ -1,344 +1,163 @@
 'use strict';
 
-// element toggle function
-const elementToggleFunc = function (elem) { elem.classList.toggle("active"); }
+const root = document.documentElement;
+const track = path => window.goatcounter?.count?.({ path });
 
-// sidebar variables
-const sidebar = document.querySelector("[data-sidebar]");
-const sidebarBtn = document.querySelector("[data-sidebar-btn]");
+// ---------- Theme (the initial class is set in the <head> of index.html)
 
-// sidebar toggle functionality for mobile
-if (sidebarBtn) {
-  sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); });
+const portrait = theme => `./assets/images/portrait_carl_${theme}.jpg`;
+
+function applyTheme(theme) {
+  root.classList.toggle("light-theme", theme === "light");
+  root.classList.toggle("dark-theme", theme === "dark");
+  document.querySelectorAll("[data-favicon]").forEach(link => {
+    link.href = `./assets/images/favicons/${theme}-theme/${link.dataset.favicon}`;
+  });
+  const img = document.querySelector(".avatar-box img");
+  img.src = portrait(theme);
+  return img.decode().catch(() => {});
 }
 
-// testimonials variables
-const testimonialsItem = document.querySelectorAll("[data-testimonials-item]");
-const modalContainer = document.querySelector("[data-modal-container]");
-const modalCloseBtn = document.querySelector("[data-modal-close-btn]");
-const overlay = document.querySelector("[data-overlay]");
+applyTheme(root.classList.contains("light-theme") ? "light" : "dark");
 
-// modal variable
-const modalImg = document.querySelector("[data-modal-img]");
-const modalTitle = document.querySelector("[data-modal-title]");
-const modalText = document.querySelector("[data-modal-text]");
-
-// modal toggle function
-const testimonialsModalFunc = function () {
-  if (modalContainer && overlay) {
-    modalContainer.classList.toggle("active");
-    overlay.classList.toggle("active");
+document.querySelectorAll(".theme-toggle-switch").forEach(button => button.addEventListener("click", () => {
+  const theme = root.classList.contains("light-theme") ? "dark" : "light";
+  localStorage.setItem("theme", theme);
+  // blur and knob animation: see "Theme switch" in style.css
+  if (document.startViewTransition) {
+    document.startViewTransition(() => applyTheme(theme));
+  } else {
+    applyTheme(theme);
   }
-}
+}));
 
-// add click event to all modal items
-for (let i = 0; i < testimonialsItem.length; i++) {
-  testimonialsItem[i].addEventListener("click", function () {
-    if (modalImg && modalTitle && modalText) {
-      modalImg.src = this.querySelector("[data-testimonials-avatar]").src;
-      modalImg.alt = this.querySelector("[data-testimonials-avatar]").alt;
-      modalTitle.innerHTML = this.querySelector("[data-testimonials-title]").innerHTML;
-      modalText.innerHTML = this.querySelector("[data-testimonials-text]").innerHTML;
-      testimonialsModalFunc();
-    }
+// load the other portrait early so that switching never has to wait for it
+window.addEventListener("load", () => {
+  new Image().src = portrait(root.classList.contains("light-theme") ? "dark" : "light");
+});
+
+// ---------- "Show Contacts" on small screens
+
+document.querySelector(".info_more-btn").addEventListener("click", () => {
+  document.querySelector(".sidebar").classList.toggle("active");
+});
+
+// ---------- Project filter: buttons on large screens, a dropdown on small ones
+
+const select = document.querySelector(".filter-select");
+select.addEventListener("click", () => select.classList.toggle("active"));
+
+document.querySelectorAll("[data-filter]").forEach(button => button.addEventListener("click", () => {
+  const category = button.textContent;
+  document.querySelector(".select-value").textContent = category;
+  select.classList.remove("active");
+  document.querySelectorAll(".filter-item button").forEach(el => el.classList.toggle("active", el.textContent === category));
+  document.querySelectorAll(".project-item").forEach(el => {
+    el.classList.toggle("active", category === "All" || el.dataset.category === category.toLowerCase());
   });
-}
+}));
 
-// add click event to modal close button
-if (modalCloseBtn) {
-  modalCloseBtn.addEventListener("click", testimonialsModalFunc);
-}
-if (overlay) {
-  overlay.addEventListener("click", testimonialsModalFunc);
-}
+// ---------- Contact form
 
-// custom select variables
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterBtn = document.querySelectorAll("[data-filter-btn]");
+const form = document.querySelector(".form");
+form.addEventListener("input", () => {
+  form.querySelector(".form-btn").disabled = !form.checkValidity();
+});
 
-if (select) {
-  select.addEventListener("click", function () { elementToggleFunc(this); });
-}
+// ---------- Navigation
+// The URL hash decides what is shown, so back/forward and direct links work:
+//   #resume                 a tab
+//   #resume/tesla           a tab with the entries of a company highlighted
+//   #projects/Solar_Home    a tab with a project opened on top
 
-// add event in all select items
-for (let i = 0; i < selectItems.length; i++) {
-  selectItems[i].addEventListener("click", function () {
-    let selectedValue = this.innerText.toLowerCase();
-    if (selectValue) selectValue.innerText = this.innerText;
-    if (select) elementToggleFunc(select);
-    filterFunc(selectedValue);
-  });
-}
-
-// filter variables
-const filterItems = document.querySelectorAll("[data-filter-item]");
-
-const filterFunc = function (selectedValue) {
-  for (let i = 0; i < filterItems.length; i++) {
-    if (selectedValue === "all") {
-      filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
-      filterItems[i].classList.add("active");
-    } else {
-      filterItems[i].classList.remove("active");
-    }
-  }
-}
-
-// add event in all filter button items for large screen
-let lastClickedBtn = filterBtn[0];
-
-for (let i = 0; i < filterBtn.length; i++) {
-  filterBtn[i].addEventListener("click", function () {
-    let selectedValue = this.innerText.toLowerCase();
-    if (selectValue) selectValue.innerText = this.innerText;
-    filterFunc(selectedValue);
-    lastClickedBtn.classList.remove("active");
-    this.classList.add("active");
-    lastClickedBtn = this;
-  });
-}
-
-// contact form variables
-const form = document.querySelector("[data-form]");
-const formInputs = document.querySelectorAll("[data-form-input]");
-const formBtn = document.querySelector("[data-form-btn]");
-
-// add event to all form input field
-for (let i = 0; i < formInputs.length; i++) {
-  formInputs[i].addEventListener("input", function () {
-    // check form validation
-    if (form && formBtn) {
-      if (form.checkValidity()) {
-        formBtn.removeAttribute("disabled");
-      } else {
-        formBtn.setAttribute("disabled", "");
-      }
-    }
-  });
-}
-
-// page navigation variables
-const navigationLinks = document.querySelectorAll("[data-nav-link]");
+const navLinks = document.querySelectorAll(".navbar-link");
 const pages = document.querySelectorAll("[data-page]");
+const modal = document.querySelector(".project-modal-container");
+const modalContent = document.querySelector(".project-modal-content");
+let currentPage = "about";
+let projectOpenedFrom = null;
 
-// add event to all nav link
-for (let i = 0; i < navigationLinks.length; i++) {
-  navigationLinks[i].addEventListener("click", function () {
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
-        navigationLinks[i].classList.add("active");
-        window.scrollTo(0, 0);
-      } else {
-        pages[i].classList.remove("active");
-        navigationLinks[i].classList.remove("active");
-      }
-    }
+function showPage(page) {
+  pages.forEach(el => el.classList.toggle("active", el.dataset.page === page));
+  navLinks.forEach(el => el.classList.toggle("active", el.textContent.toLowerCase() === page));
+  window.scrollTo(0, 0);
+  currentPage = page;
+}
+
+function highlightOrg(org) {
+  document.querySelectorAll("[data-org]").forEach(el => {
+    const match = el.dataset.org.split(" ").includes(org);
+    el.classList.toggle("highlight", match);
+    if (match) el.closest("details").open = true;
   });
+  document.querySelector("[data-org].highlight")?.scrollIntoView();
 }
 
-//-----------------------------------*\
-//  #THEME TOGGLE
-//\*-----------------------------------*/
-
-// Portrait image theme switch
-function updatePortrait() {
-  const img = document.getElementById('portrait-img');
-  if (!img) return;
-  
-  const html = document.documentElement;
-  if (html.classList.contains('light-theme')) {
-    img.src = img.getAttribute('data-light');
-  } else {
-    img.src = img.getAttribute('data-dark');
-  }
-}
-
-// Placeholder thumbnail theme switch
-function updatePlaceholderThumbnail() {
-  const placeholder = document.querySelector('.project-placeholder-thumbnail');
-  if (!placeholder) return;
-  
-  const html = document.documentElement;
-  if (html.classList.contains('light-theme')) {
-    placeholder.style.background = '#ccc';
-  } else {
-    placeholder.style.background = '#444';
-  }
-}
-
-// theme toggle variables
-const themeToggle = document.getElementById("theme-toggle");
-const themeToggleMobile = document.getElementById("theme-toggle-mobile");
-const html = document.documentElement;
-
-// check for saved theme preference or default to dark theme
-const currentTheme = localStorage.getItem("theme") || "dark";
-if (currentTheme === "light") {
-  html.classList.add("light-theme");
-} else {
-  html.classList.remove("light-theme");
-}
-
-// Update portrait on initial load - with retry mechanism
-function initializePortrait() {
-  updatePortrait();
-  updatePlaceholderThumbnail();
-  // Retry after a short delay to handle any race conditions
-  setTimeout(() => {
-    updatePortrait();
-    updatePlaceholderThumbnail();
-  }, 100);
-}
-initializePortrait();
-
-// theme toggle functionality
-function toggleTheme() {
-  html.classList.toggle("light-theme");
-  
-  // Update portrait when theme changes
-  updatePortrait();
-  
-  // Update placeholder thumbnail when theme changes
-  updatePlaceholderThumbnail();
-  
-  // save theme preference to localStorage
-  const isLightTheme = html.classList.contains("light-theme");
-  localStorage.setItem("theme", isLightTheme ? "light" : "dark");
-}
-
-// Make toggleTheme available globally
-window.toggleTheme = toggleTheme;
-
-// Function to set up theme toggle event listeners
-function setupThemeToggles() {
-  const themeToggle = document.getElementById("theme-toggle");
-  const themeToggleMobile = document.getElementById("theme-toggle-mobile");
-  
-  // Add event listener to desktop toggle button
-  if (themeToggle) {
-    themeToggle.addEventListener("click", toggleTheme);
-  }
-  
-  // Add event listener to mobile toggle button
-  if (themeToggleMobile) {
-    themeToggleMobile.addEventListener("click", toggleTheme);
-  }
-  
-  // Ensure portrait is correct when toggles are set up
-  updatePortrait();
-}
-
-//-----------------------------------*\
-//  #PROJECT MODAL
-//\*-----------------------------------*/
-
-// Project modal variables
-const projectModal = document.querySelector("[data-project-modal]");
-const projectModalOverlay = document.querySelector("[data-project-modal-overlay]");
-const projectModalClose = document.querySelector("[data-project-modal-close]");
-const projectModalContent = document.querySelector("[data-project-modal-content]");
-const projectLinks = document.querySelectorAll(".project-link[data-project]");
-
-// Project modal toggle function
-const projectModalFunc = function () {
-  projectModal.classList.toggle("active");
-  document.body.style.overflow = projectModal.classList.contains("active") ? "hidden" : "";
-}
-
-// Load project content function
-const loadProjectContent = async function (projectFile) {
+async function openProject(name) {
+  const requestedHash = location.hash;
+  let content = "<p>Error loading project content.</p>";
   try {
-    const response = await fetch(projectFile);
-    const content = await response.text();
-    projectModalContent.innerHTML = content;
-    projectModalFunc();
+    const response = await fetch(`assets/project pages/${name}.html`);
+    if (response.ok) content = await response.text();
   } catch (error) {
     console.error("Error loading project:", error);
-    projectModalContent.innerHTML = "<p>Error loading project content. This will work when deployed to GitHub Pages.</p>";
-    projectModalFunc();
+  }
+  // the user may have navigated away while the project was loading
+  if (location.hash !== requestedHash) return;
+  modalContent.innerHTML = content;
+  modal.classList.add("active");
+  document.body.style.overflow = "hidden";
+  modalContent.scrollTop = 0;
+}
+
+function hideProject() {
+  modal.classList.remove("active");
+  document.body.style.overflow = "";
+  modalContent.querySelectorAll("video").forEach(video => video.pause());
+}
+
+function closeProject() {
+  if (!modal.classList.contains("active")) return;
+  hideProject();
+  // step back if the project was opened from this tab, otherwise stay on the tab
+  if (projectOpenedFrom === currentPage) {
+    history.back();
+  } else {
+    location.replace("#" + currentPage);
   }
 }
 
-// add click event to all project links
-for (let i = 0; i < projectLinks.length; i++) {
-  projectLinks[i].addEventListener("click", function (e) {
-    e.preventDefault();
-    const projectFile = this.getAttribute("data-project");
-    loadProjectContent(projectFile);
-  });
-}
+function route(event) {
+  const [hashPage, item] = location.hash.slice(1).split("/");
+  const page = [...pages].some(el => el.dataset.page === hashPage) ? hashPage : "about";
+  const previousPage = event ? currentPage : null;
 
-// add click event to modal close button and overlay
-projectModalClose.addEventListener("click", projectModalFunc);
-projectModalOverlay.addEventListener("click", projectModalFunc);
-
-// close modal with escape key
-document.addEventListener("keydown", function (e) {
-  if (e.key === "Escape" && projectModal.classList.contains("active")) {
-    projectModalFunc();
+  hideProject();
+  if (page !== currentPage) {
+    showPage(page);
+    track("/page/" + page);
   }
-});
+  highlightOrg(page === "resume" ? item : null);
 
-// Set up toggles when DOM is ready
-document.addEventListener("DOMContentLoaded", function() {
-  setupThemeToggles();
-  // Force portrait update on DOM ready
-  updatePortrait();
-});
-
-// Also try setting up immediately in case DOM is already ready
-setupThemeToggles(); 
-
-// Force update on window load as well (to handle any remaining timing issues)
-window.addEventListener("load", function() {
-  updatePortrait();
-}); 
-
-function setFavicon(theme) {
-  // Remove existing favicons
-  document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(el => el.remove());
-
-  // Define paths for each theme
-  const basePath = './assets/images/favicons/';
-  const themePath = theme === 'dark' ? 'dark-theme' : 'light-theme';
-
-  // Add PNG favicons
-  const sizes = ['16x16', '32x32', '180x180'];
-  sizes.forEach(size => {
-    const rel = size === '180x180' ? 'apple-touch-icon' : 'icon';
-    const type = size === '180x180' ? null : 'image/png';
-    const link = document.createElement('link');
-    link.rel = rel;
-    if (type) link.type = type;
-    link.sizes = size;
-    link.href = `${basePath}${themePath}/favicon-${size}.png`;
-    document.head.appendChild(link);
-  });
-
-  // Optionally, add manifest (if you have separate ones)
-  // const manifest = document.createElement('link');
-  // manifest.rel = 'manifest';
-  // manifest.href = `${basePath}${themePath}/site.webmanifest`;
-  // document.head.appendChild(manifest);
+  if ([...document.querySelectorAll(".project-link")].some(link => link.hash.split("/")[1] === item && item)) {
+    projectOpenedFrom = previousPage;
+    openProject(item);
+    track("/project/" + item.replaceAll("_", "-"));
+  }
 }
 
-// Detect initial theme
-const getCurrentTheme = () => {
-  if (document.documentElement.classList.contains('light-theme')) return 'light';
-  if (document.documentElement.classList.contains('dark-theme')) return 'dark';
-  // fallback to system
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-};
+navLinks.forEach(link => link.addEventListener("click", () => {
+  const page = link.textContent.toLowerCase();
+  if (page === currentPage && !location.hash.includes("/")) {
+    window.scrollTo(0, 0);
+  } else {
+    location.hash = page;
+  }
+}));
 
-// Set favicon on page load
-setFavicon(getCurrentTheme());
+document.querySelector(".project-modal-close-btn").addEventListener("click", closeProject);
+document.querySelector(".project-modal-overlay").addEventListener("click", closeProject);
+document.addEventListener("keydown", event => { if (event.key === "Escape") closeProject(); });
 
-// Listen for theme changes (update this if your theme toggle logic is different)
-const observer = new MutationObserver(() => {
-  setFavicon(getCurrentTheme());
-});
-observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); 
+window.addEventListener("hashchange", route);
+route();
