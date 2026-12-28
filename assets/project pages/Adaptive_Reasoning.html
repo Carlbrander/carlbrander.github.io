@@ -1,0 +1,106 @@
+<div class="project-detail">
+  <div class="project-header">
+    <h3 class="h3 project-title">Think Less, Act Better: Adaptive Reasoning for Robot Policies</h3>
+    <p class="project-date"><span class="research-text">Research, Under Review 2026</span></p>
+    <div class="authors-list">
+      <p class="authors">
+        Šimon Sukup<sup>1,2</sup>, Albert Wilcox<sup>1,2,3</sup>, Giuliano Albanese<sup>4</sup>, Carl Brander<sup>2</sup>, Isar Meijer<sup>2</sup>, Reuben Tan<sup>2</sup>, Marc Pollefeys<sup>1,2</sup>, Oier Mees<sup>1,2</sup>
+      </p>
+      <p class="affiliation">
+        <sup>1</sup>ETH Zurich, <sup>2</sup>Microsoft, <sup>3</sup>Georgia Institute of Technology, <sup>4</sup>INSAIT
+      </p>
+    </div>
+    <div class="project-links">
+      <a href="https://arxiv.org/abs/2612.05733" class="project-link" target="_blank" rel="noopener noreferrer">
+        <ion-icon name="document-outline"></ion-icon>
+        <span>Paper</span>
+      </a>
+      <a href="https://adaptive-vla-reasoning.github.io/" class="project-link" target="_blank" rel="noopener noreferrer">
+        <ion-icon name="globe-outline"></ion-icon>
+        <span>Project Page</span>
+      </a>
+      <a href="https://github.com/adaptive-vla-reasoning/adaptive-vla-reasoning" class="project-link" target="_blank" rel="noopener noreferrer">
+        <ion-icon name="logo-github"></ion-icon>
+        <span>Code</span>
+      </a>
+    </div>
+  </div>
+  <div class="project-content">
+    <div class="project-description">
+      <div class="content-section">
+        <div class="text-content">
+          <h4 class="h4">Project Overview</h4>
+          <p>
+            Robots can perform better when they reason before they act, for example by planning or locating objects.
+            But current policies write out their full reasoning at every single step, which makes them slow.
+          </p>
+          <p>
+            Our method, <strong>AWARE</strong>, teaches a vision-language-action model (VLA) when to reason, what to reason about, and how much.
+            On a real robot it skips <strong>about 41% of the reasoning</strong> with task success comparable to full reasoning.
+          </p>
+          <p>
+            <strong>My role:</strong> As co-supervisor, I helped guide the project from the research to the paper submission. I
+            advised on the research in weekly meetings, supported the compute and infrastructure behind the experiments,
+            and helped refine the paper and project website for publication.
+          </p>
+        </div>
+        <div class="project-image">
+          <img src="../../assets/images/Adaptive_Reasoning Project/overview.jpg" alt="Full reasoning at every step compared with adaptive reasoning" loading="lazy">
+          <p class="image-caption">Full reasoning repeats everything at every step. AWARE only keeps what matters right now.</p>
+        </div>
+      </div>
+      <div class="content-section">
+        <div class="text-content">
+          <h4 class="h4">Method</h4>
+          <ul>
+            <li><strong>Select:</strong> for each step in the training data, we test which pieces of reasoning the policy needs to predict the right action, and drop the rest.</li>
+            <li><strong>Distill:</strong> the policy then learns to produce only this shorter reasoning, while a frozen copy of itself keeps its actions consistent.</li>
+          </ul>
+          <p>
+            Everything is trained offline from existing demonstrations. At run time, the policy decides by itself, without an extra model.
+          </p>
+        </div>
+        <div class="project-image">
+          <img src="../../assets/images/Adaptive_Reasoning Project/method.jpg" alt="Action-grounded trace selection and consistency distillation" loading="lazy">
+          <p class="image-caption">The most useful reasoning is selected by action error, then learned through self-distillation.</p>
+        </div>
+      </div>
+      <div class="content-section">
+        <div class="text-content">
+          <h4 class="h4">On a Real Robot</h4>
+          <p>
+            We tested four pick-and-place tasks on a WidowX robot, with 96 runs per policy. The overlays show what the robot is reasoning about.
+          </p>
+          <ul>
+            <li>40.85% of the reasoning steps are skipped on average.</li>
+            <li>Each decision is 239 ms faster (1,344 to 1,104 ms of reasoning time).</li>
+            <li>The reasoning changes with the task phase: little while moving, more when releasing the object in the example shown.</li>
+          </ul>
+        </div>
+        <div class="project-image">
+          <video src="../../assets/images/Adaptive_Reasoning Project/full_reasoning.mp4" autoplay loop muted playsinline></video>
+          <p class="image-caption">Full reasoning: everything, at every step</p>
+          <video src="../../assets/images/Adaptive_Reasoning Project/adaptive_reasoning.mp4" autoplay loop muted playsinline></video>
+          <p class="image-caption">AWARE: reasons only when needed</p>
+        </div>
+      </div>
+      <div class="content-section">
+        <div class="text-content">
+          <h4 class="h4">Does the Reasoning Matter?</h4>
+          <p>
+            Yes. Giving the robot otherwise correct reasoning from the wrong phase of a task drops its success from
+            <strong>88% to 46%</strong> in simulation (LIBERO-90). The remaining reasoning really drives the robot's actions.
+          </p>
+          <ul>
+            <li>In simulation, AWARE skips up to 30% of the reasoning and stays close to full reasoning.</li>
+            <li>On RoboCasa, it keeps the large benefit of reasoning: 32.0% success versus 11.5% without any.</li>
+          </ul>
+        </div>
+        <div class="project-image">
+          <video src="../../assets/images/Adaptive_Reasoning Project/active_reasoning.mp4" autoplay loop muted playsinline></video>
+          <p class="image-caption">Which of the seven kinds of reasoning are active at each moment</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

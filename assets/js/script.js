@@ -42,21 +42,6 @@ document.querySelector(".info_more-btn").addEventListener("click", () => {
   document.querySelector(".sidebar").classList.toggle("active");
 });
 
-// ---------- Project filter: buttons on large screens, a dropdown on small ones
-
-const select = document.querySelector(".filter-select");
-select.addEventListener("click", () => select.classList.toggle("active"));
-
-document.querySelectorAll("[data-filter]").forEach(button => button.addEventListener("click", () => {
-  const category = button.textContent;
-  document.querySelector(".select-value").textContent = category;
-  select.classList.remove("active");
-  document.querySelectorAll(".filter-item button").forEach(el => el.classList.toggle("active", el.textContent === category));
-  document.querySelectorAll(".project-item").forEach(el => {
-    el.classList.toggle("active", category === "All" || el.dataset.category === category.toLowerCase());
-  });
-}));
-
 // ---------- Contact form
 
 const form = document.querySelector(".form");
@@ -79,7 +64,7 @@ let projectOpenedFrom = null;
 
 function showPage(page) {
   pages.forEach(el => el.classList.toggle("active", el.dataset.page === page));
-  navLinks.forEach(el => el.classList.toggle("active", el.textContent.toLowerCase() === page));
+  navLinks.forEach(el => el.classList.toggle("active", el.dataset.tab === page));
   window.scrollTo(0, 0);
   currentPage = page;
 }
@@ -110,7 +95,32 @@ async function openProject(name) {
   modalContent.scrollTop = 0;
 }
 
+// ---------- Click a project image or video to enlarge it
+
+const zoom = document.querySelector(".zoom");
+
+modalContent.addEventListener("click", event => {
+  const media = event.target.closest(".project-image :is(img, video)");
+  if (!media) return;
+  const copy = media.cloneNode();
+  if (copy.matches("video")) {
+    copy.muted = true;
+    copy.currentTime = media.currentTime;
+  }
+  zoom.append(copy);
+  zoom.showModal();
+  zoom.scrollTo(0, 0);
+});
+
+function closeZoom() {
+  zoom.close();
+  zoom.querySelector("img, video")?.remove();
+}
+
+zoom.addEventListener("click", closeZoom);
+
 function hideProject() {
+  closeZoom();
   modal.classList.remove("active");
   document.body.style.overflow = "";
   modalContent.querySelectorAll("video").forEach(video => video.pause());
@@ -147,7 +157,7 @@ function route(event) {
 }
 
 navLinks.forEach(link => link.addEventListener("click", () => {
-  const page = link.textContent.toLowerCase();
+  const page = link.dataset.tab;
   if (page === currentPage && !location.hash.includes("/")) {
     window.scrollTo(0, 0);
   } else {
@@ -157,7 +167,11 @@ navLinks.forEach(link => link.addEventListener("click", () => {
 
 document.querySelector(".project-modal-close-btn").addEventListener("click", closeProject);
 document.querySelector(".project-modal-overlay").addEventListener("click", closeProject);
-document.addEventListener("keydown", event => { if (event.key === "Escape") closeProject(); });
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  if (zoom.open) closeZoom();
+  else closeProject();
+});
 
 window.addEventListener("hashchange", route);
 route();

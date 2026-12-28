@@ -1,0 +1,113 @@
+<div class="project-detail">
+  <div class="project-header">
+    <h3 class="h3 project-title">Knowing Where to Go: Mobile Manipulation in Unseen Homes from a Single Video</h3>
+    <p class="project-date"><span class="research-text">Research, ICLR 2027</span></p>
+    <div class="authors-list">
+      <p class="authors">
+        Albert Wilcox<sup>1,2,3</sup>, Carl Brander<sup>3</sup>, Isar Meijer<sup>3</sup>, Animesh Garg<sup>1</sup>, Marc Pollefeys<sup>2,3</sup>, Oier Mees<sup>2,3</sup>
+      </p>
+      <p class="affiliation">
+        <sup>1</sup>Georgia Institute of Technology, <sup>2</sup>ETH Zurich, <sup>3</sup>Microsoft
+      </p>
+    </div>
+    <div class="project-links">
+      <a href="https://arxiv.org/abs/2612.24470" class="project-link" target="_blank" rel="noopener noreferrer">
+        <ion-icon name="document-outline"></ion-icon>
+        <span>Paper</span>
+      </a>
+      <a href="https://www.pair.toronto.edu/know-where-to-go/" class="project-link" target="_blank" rel="noopener noreferrer">
+        <ion-icon name="globe-outline"></ion-icon>
+        <span>Project Page</span>
+      </a>
+      <a href="https://youtu.be/BFUM-7FB62Q" class="project-link" target="_blank" rel="noopener noreferrer">
+        <ion-icon name="logo-youtube"></ion-icon>
+        <span>Video</span>
+      </a>
+    </div>
+  </div>
+  <div class="project-content">
+    <div class="project-description">
+      <div class="content-section">
+        <div class="text-content">
+          <h4 class="h4">Project Overview</h4>
+          <p>
+            Robot policies that work well in familiar environments often fail in a new home, simply because they do not know
+            where things are. We show the robot a <strong>single video tour</strong> of the home and let a spatially aware
+            vision-language model (VLM) tell it where to go next.
+          </p>
+          <p>
+            In our hardest unseen layouts, this raises the share of completed object placements of the XR-1 policy
+            from <strong>19.5% to 49.6%</strong>, without retraining the policy for the new home.
+          </p>
+          <p>
+            <strong>My role:</strong> As co-supervisor, I helped guide the project through to its acceptance at ICLR 2027. I
+            advised on the research in weekly meetings, supported the compute and infrastructure behind the experiments,
+            and helped refine the paper and project website for publication.
+          </p>
+        </div>
+        <div class="project-image">
+          <img src="../../assets/images/Know_Where_To_Go Project/overview.jpg" alt="Overview: policies get lost in unseen homes, spatial guidance from a video tour helps" loading="lazy">
+          <p class="image-caption">Policies get lost in unseen homes. Spatial guidance inferred from one tour video closes the gap.</p>
+        </div>
+      </div>
+      <div class="content-section">
+        <div class="text-content">
+          <h4 class="h4">The Problem: Getting Lost</h4>
+          <p>
+            We tested the released XR-1, a state-of-the-art vision-language-action model (VLA), in simulated multi-room homes it had never seen.
+            It often searches the wrong room.
+          </p>
+          <ul>
+            <li>Giving it the true distance and direction to its target doubles placements from 24.2% to 48.4%.</li>
+            <li>Time spent in the wrong room drops from 28.2% to 2.3%.</li>
+          </ul>
+          <p>
+            The robot already has the skills. What it lacks is knowing where to go.
+          </p>
+        </div>
+        <div class="project-image">
+          <video src="../../assets/images/Know_Where_To_Go Project/xr1_gets_lost.mp4" autoplay loop muted playsinline></video>
+          <p class="image-caption">XR-1 alone: gets lost and fails</p>
+          <video src="../../assets/images/Know_Where_To_Go Project/oracle_guidance.mp4" autoplay loop muted playsinline></video>
+          <p class="image-caption">XR-1 with ground-truth directions: succeeds</p>
+        </div>
+      </div>
+      <div class="content-section">
+        <div class="text-content">
+          <h4 class="h4">Method: Planner and Executor</h4>
+          <ul>
+            <li><strong>Planner:</strong> a spatial VLM watches the tour and the robot's cameras, then predicts the next subtask with the distance and direction to its target, even if the target is out of view.</li>
+            <li><strong>Executor:</strong> a VLA turns this hint into fast arm and base movements.</li>
+          </ul>
+          <p>
+            We compared several ways of representing the tour. Those that scored best in familiar environments transferred poorly.
+            Explicitly reconstructing the home in 3D generalized best.
+          </p>
+        </div>
+        <div class="project-image">
+          <img src="../../assets/images/Know_Where_To_Go Project/method.jpg" alt="Hierarchical policy with a spatial VLM planner and a VLA executor" loading="lazy">
+          <p class="image-caption">The planner reads the tour video and sends navigation hints to the executor.</p>
+        </div>
+      </div>
+      <div class="content-section">
+        <div class="text-content">
+          <h4 class="h4">Results</h4>
+          <p>
+            Evaluated on ten simulated household tasks, in the hardest unseen layouts with XR-1 as executor:
+          </p>
+          <ul>
+            <li>Completed placements: <strong>49.6%</strong>, versus 19.5% for XR-1 alone (trained on our data) and 24.6% with GPT-6 Astra as planner.</li>
+            <li>Full task success: <strong>18.5%</strong>, up from 4.0%.</li>
+            <li>On par with giving the robot ground-truth directions.</li>
+          </ul>
+        </div>
+        <div class="project-image">
+          <video src="../../assets/images/Know_Where_To_Go Project/gpt6_astra_planner.mp4" autoplay loop muted playsinline></video>
+          <p class="image-caption">GPT-6 Astra as planner: goals keep shifting, task fails</p>
+          <video src="../../assets/images/Know_Where_To_Go Project/our_planner.mp4" autoplay loop muted playsinline></video>
+          <p class="image-caption">Our planner: heads to the right table and succeeds</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

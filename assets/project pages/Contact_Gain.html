@@ -1,0 +1,100 @@
+<div class="project-detail">
+  <div class="project-header">
+    <h3 class="h3 project-title">Do Better Videos Mean Better Robot Control?</h3>
+    <p class="project-date"><span class="research-text">Research, CoRL 2026 Workshop</span></p>
+    <div class="authors-list">
+      <p class="authors">
+        Jessie Li<sup>1,2</sup>, Isar Meijer<sup>2</sup>, Carl Brander<sup>2</sup>, Liam Achenbach<sup>1,2</sup>, Marc Pollefeys<sup>1,2</sup>, Oier Mees<sup>1,2</sup>
+      </p>
+      <p class="affiliation">
+        <sup>1</sup>ETH Zurich, <sup>2</sup>Microsoft
+      </p>
+      <p class="affiliation">
+        Workshop on Physical World Modeling (PhysWM)
+      </p>
+    </div>
+    <div class="project-links">
+      <a href="https://openreview.net/forum?id=8y3HdoXk8H" class="project-link" target="_blank" rel="noopener noreferrer">
+        <ion-icon name="document-outline"></ion-icon>
+        <span>Paper</span>
+      </a>
+    </div>
+  </div>
+  <div class="project-content">
+    <div class="project-description">
+      <div class="content-section">
+        <div class="text-content">
+          <h4 class="h4">Project Overview</h4>
+          <p>
+            New robot policies are built on top of video-generation models. While such a model is trained, many versions (checkpoints)
+            are saved. Which one will control a robot best? So far, finding out means training and testing a policy for every single one.
+          </p>
+          <p>
+            We introduce <strong>Contact Gain</strong>, a score that picks a good checkpoint up front. In all five of our experiments,
+            its choice matched the <strong>highest robot success we observed</strong>.
+          </p>
+          <p>
+            <strong>My role:</strong> As co-supervisor, I helped guide the project through to its acceptance at the CoRL 2026
+            PhysWM workshop. I advised on the research in weekly meetings, supported the compute and infrastructure behind the
+            experiments, and helped refine the paper for publication.
+          </p>
+        </div>
+        <div class="project-image">
+          <img src="../../assets/images/thumbnails/Contact_Gain.jpg" alt="Simulated robot arm reaching for a mug on a table" loading="lazy">
+          <p class="image-caption">Task in simulation: "pick up the mug"</p>
+        </div>
+      </div>
+      <div class="content-section">
+        <div class="text-content">
+          <h4 class="h4">The Idea: Predicting Contact</h4>
+          <p>
+            A gripper just before and just after touching a mug looks almost the same, but the robot must act very differently.
+            So instead of asking how good a video looks, we ask whether the model knows when contact will happen.
+          </p>
+          <ul>
+            <li>One simple predictor sees only the camera images, robot state and instruction.</li>
+            <li>A second one also sees the internal features of the video model.</li>
+            <li>Contact Gain is how much the second one improves the prediction of future contact.</li>
+          </ul>
+        </div>
+        <div class="project-image">
+          <img src="../../assets/images/Contact_Gain Project/method.jpg" alt="Contact Gain compares contact prediction with and without video-model features" loading="lazy">
+          <p class="image-caption">Contact Gain compares contact prediction with and without the video model's features.</p>
+        </div>
+      </div>
+      <div class="content-section">
+        <div class="text-content">
+          <h4 class="h4">Results</h4>
+          <p>
+            We tested two video models (Cosmos and Wan) in two simulators (MolmoSpaces and RoboCasa).
+          </p>
+          <ul>
+            <li>Contact Gain follows robot success closely, with rank correlations of 0.72 to 0.93.</li>
+            <li>Common video quality (FVD) is far less reliable, from 0.15 to 0.86. Training loss is a strong but less consistent baseline.</li>
+            <li>Only one policy needs full training instead of one per checkpoint.</li>
+          </ul>
+        </div>
+        <div class="project-image">
+          <img src="../../assets/images/Contact_Gain Project/results.jpg" alt="Rank correlation with robot success for Contact Gain, training loss and video quality" loading="lazy">
+          <p class="image-caption">How well each signal predicts robot success (higher is better). Data from the paper.</p>
+        </div>
+      </div>
+      <div class="content-section">
+        <div class="text-content">
+          <h4 class="h4">Does Contact Really Matter?</h4>
+          <p>
+            Yes. Removing the contact information from the model's features changes the predicted actions
+            <strong>4.7 times more</strong> than an equally large random change.
+          </p>
+          <p>
+            So far, all results are from simulation, where success rates are still modest (up to 29.6%). Tests on real two-armed robots are planned.
+          </p>
+        </div>
+        <div class="project-image">
+          <img src="../../assets/images/Contact_Gain Project/sensitivity.jpg" alt="Action sensitivity by direction" loading="lazy">
+          <p class="image-caption">Just 8 of 2,048 feature directions account for 58.7% of the action sensitivity.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

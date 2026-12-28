@@ -1,0 +1,88 @@
+<div class="project-detail">
+  <div class="project-header">
+    <h3 class="h3 project-title">Home Server Rack with Local AI</h3>
+    <p class="project-date"><span class="research-text">Homelab, Personal Project</span></p>
+    <div class="authors-list">
+      <p class="authors">Carl Brander 2026</p>
+    </div>
+  </div>
+  <div class="project-content">
+    <div class="project-description">
+      <h4 class="h4">Project Overview</h4>
+      <p>
+        This 10-inch rack runs my home: the network, the smart home, my own web apps and, most importantly, my own AI.
+        A Mac mini runs the AI models around the clock, so my assistant works <strong>without a cloud AI provider</strong>.
+      </p>
+      <div class="project-image wide">
+        <img src="../../assets/images/Home_Server Project/rack_annotated.jpg" alt="10-inch server rack with arrows explaining the patch panel, network switch, UniFi gateway, Mac mini, hidden SSD storage, HP EliteDesk with Proxmox, drive bays, and power distribution with cooling fans" loading="lazy">
+        <p class="image-caption">What each level of the 10-inch rack does</p>
+      </div>
+      <div class="content-section">
+        <div class="text-content">
+          <h4 class="h4">What I Use It For</h4>
+          <ul>
+            <li><strong>Personal assistant:</strong> I chat with it by text, photo or voice note. It plans my holidays, tracks prices and writes me a robotics research newsletter.</li>
+            <li><strong>From idea to 3D print:</strong> given a few measurements or a photo, it designs the part as parametric CAD code (build123d) and prints it on my 3D printer, all autonomously.</li>
+            <li><strong>Smart home voice assistant:</strong> like Alexa, but with my own LLM. I control lights, music and other devices by voice through Home Assistant, and the local LLM handles everything beyond simple commands.</li>
+            <li><strong>Self-managing homelab:</strong> the AI looks after the smart home and servers by itself. It installs updates, finds misconfigurations, and red-teams the whole network and setup for security weaknesses.</li>
+            <li><strong>Sport and finances:</strong> continuously analyzes my training and my spending, so I can spot trends.</li>
+            <li><strong>Paper reader:</strong> a web app I built that makes research papers shorter or simpler and answers questions about them.</li>
+            <li><strong>Bird feeder:</strong> recognizes visiting birds from video and sound.</li>
+            <li><strong>Casual gaming:</strong> the Mac mini does double duty as AI server and lightweight gaming machine. Turning on an Xbox controller pauses the LLM and starts Steam on the TV.</li>
+          </ul>
+        </div>
+        <div class="project-image">
+          <img src="../../assets/images/Home_Server Project/flow.jpg" alt="Chat, voice and web apps send requests to the Mac mini, which answers, controls the smart home or runs tasks" loading="lazy">
+          <p class="image-caption">Chat, voice and web apps share the same local AI.</p>
+        </div>
+      </div>
+      <h4 class="h4">Virtual Machines and Containers</h4>
+      <ul>
+        <li><strong>Proxmox VE:</strong> the HP EliteDesk is the hypervisor. Each area has its own virtual machine (VM), so I can restart or rebuild one without touching the others.</li>
+        <li><strong>VMs:</strong> Home Assistant OS for the smart home, and Ubuntu for web services such as the dashboard and budget tracker.</li>
+        <li><strong>Docker:</strong> most services run as Docker Compose containers, on the VMs and on the Mac mini. The LLM server runs natively on macOS.</li>
+        <li><strong>Operations:</strong> one dashboard shows the status and load of all machines. A nightly job checks all of them, including the containers, for updates.</li>
+      </ul>
+      <h4 class="h4">Networking and Remote Access</h4>
+      <ul>
+        <li><strong>Tailscale:</strong> an encrypted WireGuard-based link connects my home with a second site.</li>
+        <li><strong>Cloudflare Tunnel:</strong> makes selected web apps reachable from anywhere. The tunnel only connects outwards, so the router needs no open ports, and private apps sit behind a Cloudflare Access login.</li>
+        <li><strong>UniFi:</strong> the gateway handles routing, the firewall and DNS-based ad blocking for the whole network.</li>
+        <li><strong>Power over Ethernet (PoE):</strong> the switch powers devices such as the Wi-Fi access point and the Zigbee coordinator through their network cable, so they need no power supply of their own.</li>
+      </ul>
+      <h4 class="h4">Home Assistant Meets LLM</h4>
+      <ul>
+        <li><strong>Two-stage voice control:</strong> a rule-based matcher handles simple commands in about 0.1 s. Everything else goes to the LLM, which controls devices through tool calls.</li>
+        <li><strong>Prompt caching:</strong> device states and the time are not in the system prompt. The LLM fetches them with a tool call instead, so the prompt stays identical and its prefix stays cached. This cut a command from about 33 s to as little as <strong>3 s</strong>.</li>
+        <li><strong>MQTT and MCP:</strong> the Mac mini appears in Home Assistant as an MQTT device, so I can switch it between LLM and gaming mode. My assistant also controls the Home Assistant at the second site through an MCP server.</li>
+      </ul>
+      <h4 class="h4">Serving the LLM (as of late 2026)</h4>
+      <ul>
+        <li><strong>Model:</strong> Muse Glimmer 1.5 30B, a dense vision-language model, quantized to 20.6 GB (oQ4e). It is served by oMLX, an MLX-based inference server, from the 48 GB of unified memory.</li>
+        <li><strong>Speculative decoding:</strong> a 1.8 GB DFlash2 draft model proposes a block of tokens, which the 30B model verifies in one forward pass. This raises decoding from about 16 tokens/s to 37 for prose, 79 for code and 100 for file edits.</li>
+        <li><strong>Context:</strong> up to 3 batched requests with 147k tokens each. Prompt prefixes are cached on the SSD, so follow-up turns skip most of the prefill.</li>
+        <li><strong>On demand:</strong> Qwen3-Embedding-8B for search, Qwen3-ASR-1.7B for speech and Qwen-Image 2.1 Turbo for images. They unload when idle to free memory.</li>
+      </ul>
+      <div class="content-section">
+        <div class="text-content">
+          <h4 class="h4">Dense vs. Mixture of Experts</h4>
+          <p>
+            Before, I ran Qwen4-35B-A3B, a mixture-of-experts (MoE) model with 35B parameters, of which only about 3B are active
+            per token. Decoding is mostly limited by memory bandwidth, which is <strong>307 GB/s</strong> on the M5 Pro. A dense model reads nearly all its weights for every token, an MoE only a small part.
+            With multi-token prediction (MTP) it decodes <strong>1.3 to 2.3 times faster</strong> than the dense model with its
+            draft model, and it processes prompts about 6 times faster.
+          </p>
+          <p>
+            I still switched to the dense model. On my own benchmark, built from problems I had already solved at home, it was
+            slightly better at debugging (31 vs. 28 of 35 checks) and needed about <strong>4 times fewer tokens</strong>, which
+            more than makes up for the slower decoding.
+          </p>
+        </div>
+        <div class="project-image">
+          <img src="../../assets/images/Home_Server Project/speed.jpg" alt="Decode speed in tokens per second, dense with draft model vs. MoE with MTP: prose 37 vs. 86, code 79 vs. 102, file edit 100 vs. 169. Dense without draft model: about 16." loading="lazy">
+          <p class="image-caption">Measured on the Mac mini (M5 Pro, 48 GB).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

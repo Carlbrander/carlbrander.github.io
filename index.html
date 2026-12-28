@@ -19,7 +19,7 @@
   <link rel="icon" type="image/png" sizes="32x32" data-favicon="favicon-32x32.png">
   <link rel="apple-touch-icon" data-favicon="apple-touch-icon.png">
 
-  <link rel="stylesheet" href="./assets/css/style.css?v=10">
+  <link rel="stylesheet" href="./assets/css/style.css?v=22">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -106,16 +106,16 @@
       <nav class="navbar">
         <ul class="navbar-list">
           <li>
-            <button class="navbar-link active">About</button>
+            <button class="navbar-link active" data-tab="about">About</button>
           </li>
           <li>
-            <button class="navbar-link">Resume</button>
+            <button class="navbar-link" data-tab="resume">Resume</button>
           </li>
           <li>
-            <button class="navbar-link">Projects</button>
+            <button class="navbar-link" data-tab="research">Research</button>
           </li>
           <li>
-            <button class="navbar-link">Contact</button>
+            <button class="navbar-link" data-tab="projects">Personal Projects</button>
           </li>
         </ul>
         <div class="theme-toggle-container">
@@ -136,16 +136,17 @@
 
         <section class="about-text">
           <p>
-            I'm an applied scientist working on robot learning for manipulation
-            at the Microsoft Spatial AI Lab in Zurich, Switzerland.
-            I recently graduated with a master's degree in robotics from ETH Zurich. <br>
-            Throughout my studies I spent time at Tesla, Microsoft and McKinsey & Company.
-            I also led a 38-person engineering student project (Swissloop) for a full year.
-            I'm passionate about deep tech and AI, especially robot learning.
-            While I'm a tech enthusiast, I also enjoy managing and coordinating
-            fast-paced projects. <br>
+            I'm an applied scientist working on robot learning at the <a href="#resume/microsoft">Microsoft Spatial AI Lab</a> in Zurich, Switzerland. <br>
+            My main focus is mid-training and modeling of
+            World-Action and <a href="#about/Master_Thesis">Vision-Language-Action models</a> for bimanual robotic manipulation. Alongside my own research, I supervise multiple
+            <a href="#about/Adaptive_Reasoning">ETH master's students</a> and <a href="#about/Know_Where_To_Go">PhD interns</a> on their projects. <br>
             <br>
-            Check out my projects, resume, publications and don't hesitate to contact me!
+            Before that, I completed my <a href="#resume/eth">master's degree in robotics</a> at ETH Zurich in early 2026.
+            During my studies I spent time at <a href="#resume/tesla">Tesla</a>, <a href="#resume/microsoft">Microsoft</a> and <a href="#resume/mckinsey">McKinsey & Company</a>,
+            and led a 38-person engineering student project (<a href="#about/Swissloop_Bertrand_Piccard">Swissloop</a>) for a full year. <br>
+            Deep tech and AI excite me, especially robot learning, and so does managing and coordinating fast-paced projects. <br>
+            <br>
+            Check out my <a href="#projects">projects</a>, <a href="#resume">resume</a>, <a href="#research">publications</a> and don't hesitate to <a href="#contact">contact me</a>!
           </p>
         </section>
 
@@ -153,12 +154,12 @@
           <h3 class="h3 service-title">Latest Highlights</h3>
           <ul class="service-list">
             <li class="service-item">
-              <a href="#about/Swissloop_Bertrand_Piccard" class="project-link">
+              <a href="#about/Master_Thesis" class="project-link">
                 <div class="service-content-box">
                   <figure class="highlight-img">
-                    <img src="./assets/images/thumbnails/swissloop_bertrand_piccard.jpg" alt="Swissloop Bertrand Piccard Project" loading="lazy">
+                    <img src="./assets/images/Master_Thesis Project/main figure.jpg" alt="Master's Thesis Research Project" loading="lazy">
                   </figure>
-                  <h4 class="h4 service-item-title">Swissloop Pod "Bertrand Piccard"</h4>
+                  <h4 class="h4 service-item-title">Augmenting VLAs with Spatial Co-Training Robot Data</h4>
                 </div>
               </a>
             </li>
@@ -173,22 +174,22 @@
               </a>
             </li>
             <li class="service-item">
-              <a href="#about/Master_Thesis" class="project-link">
+              <a href="#about/Home_Server" class="project-link">
                 <div class="service-content-box">
                   <figure class="highlight-img">
-                    <img src="./assets/images/Master_Thesis Project/main figure.jpg" alt="Master's Thesis Research Project" loading="lazy">
+                    <img src="./assets/images/thumbnails/Home_Server.jpg" alt="Home Server Rack Project" loading="lazy">
                   </figure>
-                  <h4 class="h4 service-item-title">Augmenting VLAs with Spatial Co-Training Robot Data</h4>
+                  <h4 class="h4 service-item-title">Home Server Rack with Local AI</h4>
                 </div>
               </a>
             </li>
             <li class="service-item">
-              <a href="#about/Simulation_Hackathon" class="project-link">
+              <a href="#about/Swissloop_Bertrand_Piccard" class="project-link">
                 <div class="service-content-box">
                   <figure class="highlight-img">
-                    <img src="./assets/images/thumbnails/SimulationHackathon.jpg" alt="Simulation Hackathon Project" loading="lazy">
+                    <img src="./assets/images/thumbnails/swissloop_bertrand_piccard.jpg" alt="Swissloop Bertrand Piccard Project" loading="lazy">
                   </figure>
-                  <h4 class="h4 service-item-title">From Human to Humanoid: <br> NVIDIA Zurich Hackathon</h4>
+                  <h4 class="h4 service-item-title">Swissloop Pod "Bertrand Piccard"</h4>
                 </div>
               </a>
             </li>
@@ -507,51 +508,27 @@
         </section>
       </article>
 
-      <!-- Projects -->
-      <article class="portfolio" data-page="projects">
+      <!-- Personal and student projects -->
+      <article class="projects" data-page="projects">
         <header>
-          <h2 class="h2 article-title">Projects</h2>
+          <h2 class="h2 article-title">Personal Projects</h2>
         </header>
 
-        <section class="projects">
-          <ul class="filter-list">
-            <li class="filter-item">
-              <button class="active" data-filter>All</button>
-            </li>
-            <li class="filter-item">
-              <button data-filter>Personal</button>
-            </li>
-            <li class="filter-item">
-              <button data-filter>Student</button>
-            </li>
-            <li class="filter-item">
-              <button data-filter>Research</button>
-            </li>
-          </ul>
-          <div class="filter-select-box">
-            <button class="filter-select">
-              <div class="select-value">Select category</div>
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-            </button>
-            <ul class="select-list">
-              <li class="select-item">
-                <button data-filter>All</button>
-              </li>
-              <li class="select-item">
-                <button data-filter>Personal</button>
-              </li>
-              <li class="select-item">
-                <button data-filter>Student</button>
-              </li>
-              <li class="select-item">
-                <button data-filter>Research</button>
-              </li>
-            </ul>
-          </div>
+        <section>
           <ul class="project-list">
-            <li class="project-item active" data-category="personal">
+            <li class="project-item">
+              <a href="#projects/Home_Server" class="project-link">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+                  <img src="./assets/images/thumbnails/Home_Server.jpg" alt="Home Server Rack Project" loading="lazy">
+                </figure>
+                <h3 class="project-title">Home Server Rack with Local AI</h3>
+                <p class="project-category">Personal – 2026</p>
+              </a>
+            </li>
+            <li class="project-item">
               <a href="#projects/Workplace_Display" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -563,7 +540,7 @@
                 <p class="project-category">Personal – 2026</p>
               </a>
             </li>
-            <li class="project-item active" data-category="student">
+            <li class="project-item">
               <a href="#projects/Simulation_Hackathon" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -575,7 +552,7 @@
                 <p class="project-category">Student – 2025</p>
               </a>
             </li>
-            <li class="project-item active" data-category="personal">
+            <li class="project-item">
               <a href="#projects/Solar_Home" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -587,7 +564,7 @@
                 <p class="project-category">Personal – 2021–2025</p>
               </a>
             </li>
-            <li class="project-item active" data-category="personal">
+            <li class="project-item">
               <a href="#projects/JobAgent" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -599,31 +576,7 @@
                 <p class="project-category">Personal – 2025</p>
               </a>
             </li>
-            <li class="project-item active" data-category="research">
-              <a href="#projects/Master_Thesis" class="project-link">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/Master_Thesis Project/main figure.jpg" alt="Master's Thesis Research Project" loading="lazy">
-                </figure>
-                <h3 class="project-title">Augmenting VLAs with Spatial Co-Training Robot Data</h3>
-                <p class="project-category">Research – 2026</p>
-              </a>
-            </li>
-            <li class="project-item active" data-category="research">
-              <a href="#projects/CVPRW_2025" class="project-link">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/thumbnails/CVPRW25_Paper.jpg" alt="CVPRW Research Project" loading="lazy">
-                </figure>
-                <h3 class="project-title">Egocentric Event Vision OCR at CVPRW25</h3>
-                <p class="project-category">Research – 2025</p>
-              </a>
-            </li>
-            <li class="project-item active" data-category="personal">
+            <li class="project-item">
               <a href="#projects/Smart_Mirror" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -635,7 +588,7 @@
                 <p class="project-category">Personal – 2024</p>
               </a>
             </li>
-            <li class="project-item active" data-category="student">
+            <li class="project-item">
               <a href="#projects/Swissloop_Bertrand_Piccard" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -647,31 +600,7 @@
                 <p class="project-category">Student – 2023</p>
               </a>
             </li>
-            <li class="project-item active" data-category="research">
-              <a href="#projects/SAS_2023" class="project-link">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/thumbnails/SAS23_Paper.jpg" alt="SAS 2023 Research Project" loading="lazy">
-                </figure>
-                <h3 class="project-title">Multimodal Synthetic Data Pretraining SAS23</h3>
-                <p class="project-category">Research – 2023</p>
-              </a>
-            </li>
-            <li class="project-item active" data-category="research">
-              <a href="#projects/Bachelor_Thesis" class="project-link">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-                  <img src="./assets/images/thumbnails/Bachelor_Thesis.jpg" alt="Bachelor Thesis Project" loading="lazy">
-                </figure>
-                <h3 class="project-title">Deep Sensor Fusion for Nano-UAVs</h3>
-                <p class="project-category">Research – 2023</p>
-              </a>
-            </li>
-            <li class="project-item active" data-category="student">
+            <li class="project-item">
               <a href="#projects/Swissloop_Lavinia_Heisenberg" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -683,7 +612,7 @@
                 <p class="project-category">Student – 2022</p>
               </a>
             </li>
-            <li class="project-item active" data-category="personal">
+            <li class="project-item">
               <a href="#projects/3D_Mittelland" class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -695,7 +624,7 @@
                 <p class="project-category">Personal – 2020–2022</p>
               </a>
             </li>
-            <li class="project-item active" data-category="personal">
+            <li class="project-item">
               <a class="project-link">
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -704,6 +633,114 @@
                   <img src="./assets/images/thumbnails/More Projects Coming.jpg" alt="More projects coming soon" loading="lazy">
                 </figure>
                 <h3 class="project-title">More projects coming soon...</h3>
+                <p class="project-category">Stay tuned!</p>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </article>
+
+      <!-- Research -->
+      <article class="research" data-page="research">
+        <header>
+          <h2 class="h2 article-title">Research</h2>
+        </header>
+
+        <section>
+          <ul class="project-list">
+            <li class="project-item">
+              <a href="#research/Know_Where_To_Go" class="project-link">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+                  <img src="./assets/images/thumbnails/Know_Where_To_Go.jpg" alt="Knowing Where to Go Research Project" loading="lazy">
+                </figure>
+                <h3 class="project-title">Knowing Where to Go: Mobile Manipulation in Unseen Homes</h3>
+                <p class="project-category">ICLR 2027</p>
+              </a>
+            </li>
+            <li class="project-item">
+              <a href="#research/Adaptive_Reasoning" class="project-link">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+                  <img src="./assets/images/thumbnails/Adaptive_Reasoning.jpg" alt="Adaptive Reasoning Research Project" loading="lazy">
+                </figure>
+                <h3 class="project-title">Think Less, Act Better: Adaptive Reasoning for Robot Policies</h3>
+                <p class="project-category">Under Review 2026</p>
+              </a>
+            </li>
+            <li class="project-item">
+              <a href="#research/Contact_Gain" class="project-link">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+                  <img src="./assets/images/thumbnails/Contact_Gain.jpg" alt="Contact Gain Research Project" loading="lazy">
+                </figure>
+                <h3 class="project-title">Do Better Videos Mean Better Robot Control?</h3>
+                <p class="project-category">CoRL 2026 Workshop</p>
+              </a>
+            </li>
+            <li class="project-item">
+              <a href="#research/Master_Thesis" class="project-link">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+                  <img src="./assets/images/Master_Thesis Project/main figure.jpg" alt="Master's Thesis Research Project" loading="lazy">
+                </figure>
+                <h3 class="project-title">Augmenting VLAs with Spatial Co-Training Robot Data</h3>
+                <p class="project-category">Master Thesis 2026</p>
+              </a>
+            </li>
+            <li class="project-item">
+              <a href="#research/CVPRW_2025" class="project-link">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+                  <img src="./assets/images/thumbnails/CVPRW25_Paper.jpg" alt="CVPRW Research Project" loading="lazy">
+                </figure>
+                <h3 class="project-title">Egocentric Event Vision OCR at CVPRW25</h3>
+                <p class="project-category">CVPRW 2025</p>
+              </a>
+            </li>
+            <li class="project-item">
+              <a href="#research/SAS_2023" class="project-link">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+                  <img src="./assets/images/thumbnails/SAS23_Paper.jpg" alt="SAS 2023 Research Project" loading="lazy">
+                </figure>
+                <h3 class="project-title">Multimodal Synthetic Data Pretraining SAS23</h3>
+                <p class="project-category">SAS 2023</p>
+              </a>
+            </li>
+            <li class="project-item">
+              <a href="#research/Bachelor_Thesis" class="project-link">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+                  <img src="./assets/images/thumbnails/Bachelor_Thesis.jpg" alt="Bachelor Thesis Project" loading="lazy">
+                </figure>
+                <h3 class="project-title">Deep Sensor Fusion for Nano-UAVs</h3>
+                <p class="project-category">Bachelor Thesis 2023</p>
+              </a>
+            </li>
+            <li class="project-item">
+              <a class="project-link">
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="ellipsis-horizontal-outline"></ion-icon>
+                  </div>
+                  <img src="./assets/images/thumbnails/More Research Coming.jpg" alt="More research coming soon" loading="lazy">
+                </figure>
+                <h3 class="project-title">More research coming soon...</h3>
                 <p class="project-category">Stay tuned!</p>
               </a>
             </li>
@@ -753,7 +790,15 @@
     </div>
   </div>
 
-  <script src="./assets/js/script.js?v=5"></script>
+  <!-- Enlarged project image or video -->
+  <dialog class="zoom">
+    <button class="project-modal-close-btn" aria-label="Close">
+      <ion-icon name="close-outline"></ion-icon>
+    </button>
+  </dialog>
+
+  <script src="./assets/js/script.js?v=10"></script>
+  <script src="./assets/js/field.js?v=14"></script>
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 </body>
